@@ -5125,6 +5125,16 @@ __SANI_PDFJS_SCRIPT_TAG__
 }
 </style>
 
+
+<style id="sanistock-suppression-rubans-bleus-accueil">
+/* Suppression des rubans bleus décoratifs uniquement sur les boutons de l'accueil. */
+#homePage .homeButtons4 > .homeButton4::after{
+  content:none !important;
+  display:none !important;
+  background-image:none !important;
+}
+</style>
+
 </body></html>`;
         function afficherLecteurHtml_(html){
           fenetre.document.open();
