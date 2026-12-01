@@ -20679,6 +20679,97 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
   }
 })();
 </script>
+
+<style id="sanistock-noel-cadeaux-2026">
+/* Décoration saisonnière de décembre : les boutons restent pleinement fonctionnels. */
+#homePage.saniNoelActive .homeButtons4 > .homeButton4{
+  overflow:visible!important;position:relative!important;border-radius:19px!important;
+  box-shadow:0 7px 17px rgba(0,0,0,.32),inset 0 0 0 2px rgba(255,255,255,.25),inset 0 -7px 0 rgba(255,255,255,.10)!important;
+}
+#homePage.saniNoelActive .homeButtons4 > .homeButton4 .saniGiftRibbonV{
+  position:absolute;z-index:1;pointer-events:none;top:0;bottom:0;left:calc(50% - 5px);width:10px;
+  background:linear-gradient(90deg,#a90d20,#ff4050 48%,#b80e22);opacity:.96;
+  box-shadow:0 0 2px rgba(0,0,0,.2);
+}
+#homePage.saniNoelActive .homeButtons4 > .homeButton4 .saniGiftRibbonH{
+  position:absolute;z-index:1;pointer-events:none;left:0;right:0;top:13px;height:8px;
+  background:linear-gradient(180deg,#ff6470,#c4142b 55%,#8d0b1c);
+  box-shadow:0 1px 3px rgba(0,0,0,.24);
+}
+#homePage.saniNoelActive .homeButtons4 > .homeButton4 .saniGiftBow{
+  position:absolute;z-index:5;pointer-events:none;top:-11px;left:50%;width:35px;height:22px;transform:translateX(-50%);
+}
+#homePage.saniNoelActive .homeButtons4 > .homeButton4 .saniGiftBow:before,
+#homePage.saniNoelActive .homeButtons4 > .homeButton4 .saniGiftBow:after{
+  content:"";position:absolute;top:1px;width:17px;height:13px;background:linear-gradient(145deg,#ff7c84,#d20d27 70%);
+  border:1.5px solid #ffe6a0;box-shadow:0 2px 3px rgba(0,0,0,.25);
+}
+#homePage.saniNoelActive .homeButtons4 > .homeButton4 .saniGiftBow:before{left:0;border-radius:90% 15% 80% 20%;transform:rotate(20deg)}
+#homePage.saniNoelActive .homeButtons4 > .homeButton4 .saniGiftBow:after{right:0;border-radius:15% 90% 20% 80%;transform:rotate(-20deg)}
+#homePage.saniNoelActive .homeButtons4 > .homeButton4 .saniGiftBow i{
+  position:absolute;z-index:2;left:13px;top:7px;width:9px;height:9px;border-radius:50%;
+  background:radial-gradient(circle at 30% 25%,#fff3c4,#e8a52a 55%,#a75b08);border:1px solid #fff0bd;
+}
+#homePage.saniNoelActive .homeButtons4 > .homeButton4 .saniGiftSnowCap{
+  position:absolute;z-index:4;pointer-events:none;left:0;right:0;top:-1px;height:9px;border-radius:18px 18px 55% 55%;
+  background:linear-gradient(180deg,#fff 0%,#e9f6ff 65%,rgba(255,255,255,.12) 100%);
+  filter:drop-shadow(0 2px 1px rgba(0,0,0,.18));opacity:.96;
+}
+#homePage.saniNoelActive .homeButtons4 > .homeButton4 .homeButtonIcon,
+#homePage.saniNoelActive .homeButtons4 > .homeButton4 .homeButtonTitle,
+#homePage.saniNoelActive .homeButtons4 > .homeButton4 .homeButtonDesc,
+#homePage.saniNoelActive .homeButtons4 > .homeButton4 .sanNewsUnreadBadge{position:relative;z-index:3}
+#homePage.saniNoelActive .homeButtons4 > .homeButton4 .homeButtonIcon{margin-top:7px}
+#saniNoelSnow{position:absolute;inset:0;z-index:16;overflow:hidden;pointer-events:none}
+#saniNoelSnow span{position:absolute;top:-24px;color:#fff;text-shadow:0 0 5px rgba(255,255,255,.9);opacity:.85;animation:saniNoelFall linear infinite}
+@keyframes saniNoelFall{0%{transform:translate3d(0,-25px,0) rotate(0);opacity:0}10%{opacity:.85}90%{opacity:.75}100%{transform:translate3d(28px,110vh,0) rotate(240deg);opacity:0}}
+@media(max-width:700px){
+ #homePage.saniNoelActive .homeButtons4 > .homeButton4 .saniGiftBow{top:-8px;transform:translateX(-50%) scale(.78)}
+ #homePage.saniNoelActive .homeButtons4 > .homeButton4 .saniGiftRibbonV{width:7px;left:calc(50% - 3.5px)}
+ #homePage.saniNoelActive .homeButtons4 > .homeButton4 .saniGiftRibbonH{top:10px;height:6px}
+ #homePage.saniNoelActive .homeButtons4 > .homeButton4 .homeButtonIcon{margin-top:5px}
+}
+@media(prefers-reduced-motion:reduce){#saniNoelSnow span{animation:none!important;display:none!important}}
+</style>
+
+<script id="sanistock-noel-cadeaux-script">
+(function(){
+  function appliquerDecoNoel(){
+    var home=document.getElementById('homePage');
+    if(!home)return;
+    var maintenant=new Date();
+    var actif=maintenant.getMonth()===11;
+    home.classList.toggle('saniNoelActive',actif);
+    var neige=document.getElementById('saniNoelSnow');
+    if(!actif){if(neige)neige.remove();home.querySelectorAll('.saniGiftRibbonV,.saniGiftRibbonH,.saniGiftBow,.saniGiftSnowCap').forEach(function(n){n.remove()});return;}
+    if(!neige){
+      neige=document.createElement('div');neige.id='saniNoelSnow';neige.setAttribute('aria-hidden','true');
+      for(var i=0;i<34;i++){
+        var flocon=document.createElement('span');
+        flocon.textContent=i%4===0?'❄':'·';
+        flocon.style.left=((i*37)%100)+'%';
+        flocon.style.fontSize=(i%4===0?10+(i%3)*3:9)+'px';
+        flocon.style.animationDuration=(7+(i%8))+'s';
+        flocon.style.animationDelay=(-((i*1.7)%14))+'s';
+        neige.appendChild(flocon);
+      }
+      home.appendChild(neige);
+    }
+    home.querySelectorAll('.homeButtons4 > .homeButton4').forEach(function(b){
+      if(b.querySelector('.saniGiftRibbonV'))return;
+      var vertical=document.createElement('span');vertical.className='saniGiftRibbonV';vertical.setAttribute('aria-hidden','true');
+      var horizontal=document.createElement('span');horizontal.className='saniGiftRibbonH';horizontal.setAttribute('aria-hidden','true');
+      var bow=document.createElement('span');bow.className='saniGiftBow';bow.setAttribute('aria-hidden','true');
+      var knot=document.createElement('i');bow.appendChild(knot);
+      var snow=document.createElement('span');snow.className='saniGiftSnowCap';snow.setAttribute('aria-hidden','true');
+      b.appendChild(vertical);b.appendChild(horizontal);b.appendChild(snow);b.appendChild(bow);
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',appliquerDecoNoel,{once:true});
+  else appliquerDecoNoel();
+  window.addEventListener('pageshow',appliquerDecoNoel);
+})();
+</script>
 </body>
 </html>
 <!-- SaniStock 1.1.114 : réactions multiples sur les publications. -->
