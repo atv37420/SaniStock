@@ -20755,7 +20755,23 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
       layer.appendChild(extra);
     }
 
-    /* Seuls les flocons de neige tombent à l'écran. */
+    /* Cadeaux de Noël qui tombent, avec plusieurs tailles et couleurs. */
+    var giftEmojis=['🎁','🎀'];
+    for(var g=0;g<9;g++){
+      var gift=document.createElement('span');
+      gift.className='saniNoelGift';
+      gift.textContent=giftEmojis[g%giftEmojis.length];
+      gift.setAttribute('aria-hidden','true');
+      gift.style.setProperty('--gift-left',(((g*41)+13)%96)+'%');
+      gift.style.setProperty('--gift-size',(20+(g%4)*9)+'px');
+      gift.style.setProperty('--gift-opacity',(0.78+(g%3)*0.1).toFixed(2));
+      gift.style.setProperty('--gift-duration',(13+(g%5)*2.5)+'s');
+      gift.style.setProperty('--gift-delay',(-1*(g%9)*2)+'s');
+      gift.style.setProperty('--gift-drift',(((g%5)-2)*24)+'px');
+      layer.appendChild(gift);
+    }
+
+    /* Seuls les flocons et les cadeaux tombent à l'écran. */
     home.appendChild(layer);
   }
 
@@ -21228,7 +21244,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
     wire.setAttribute('viewBox','0 0 1000 40');
     wire.setAttribute('preserveAspectRatio','none');
     var path=document.createElementNS('http://www.w3.org/2000/svg','path');
-    path.setAttribute('d','M0 4 C125 42 250 42 375 4 S625 42 750 4 S875 4 1000 4');
+    path.setAttribute('d','M0 8 Q125 40 250 8 Q375 -24 500 8 Q625 40 750 8 Q875 -24 1000 8');
     path.setAttribute('fill','none');
     path.setAttribute('stroke','#263b35');
     path.setAttribute('stroke-width','3');
@@ -21246,7 +21262,12 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
       var c=colors[i%4];
       bulb.className='saniGarlandBulb';
       bulb.style.setProperty('--bulb-left',(2+i*96/31)+'%');
-      bulb.style.setProperty('--bulb-top',(8+Math.sin(i/31*Math.PI*4)*10)+'px');
+      var x=(2+i*96/31)/100*1000;
+      var segment=Math.floor(x/250);
+      var t=(x-segment*250)/250;
+      var controlY=(segment%2===0)?40:-24;
+      var y=8+2*(1-t)*t*(controlY-8);
+      bulb.style.setProperty('--bulb-top',y+'px');
       bulb.style.setProperty('--bulb-color',c[0]);
       bulb.style.setProperty('--bulb-glow',c[1]);
       bulb.style.setProperty('--bulb-tilt',((i%3)-1)*8+'deg');
@@ -21265,4 +21286,24 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
 <style id="sanistock-noel-sans-accumulation">
 #saniNoelSnow .saniNoelSnowBank,
 #saniNoelSnow .saniNoelSettled{display:none!important}
+</style>
+
+
+<style id="sanistock-noel-cadeaux-tombants">
+#saniNoelSnow .saniNoelGift{
+  position:absolute;top:-42px;left:var(--gift-left);
+  font-family:Arial,sans-serif;font-size:var(--gift-size);
+  line-height:1;opacity:var(--gift-opacity);
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.24));
+  animation:saniNoelGiftFall var(--gift-duration) linear var(--gift-delay) infinite;
+  will-change:transform;
+}
+@keyframes saniNoelGiftFall{
+  0%{transform:translate3d(0,-45px,0) rotate(-12deg)}
+  50%{transform:translate3d(var(--gift-drift),50vh,0) rotate(12deg)}
+  100%{transform:translate3d(calc(var(--gift-drift) * -0.5),110vh,0) rotate(28deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  #saniNoelSnow .saniNoelGift{animation:none;display:none}
+}
 </style>
