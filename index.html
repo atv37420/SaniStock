@@ -20750,20 +20750,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
       layer.appendChild(extra);
     }
 
-    /* Petits sapins et Père Noël qui tombent avec les flocons. */
-    for(var d=0;d<7;d++){
-      var tree=document.createElement('span');
-      tree.className='saniNoelFallingDecoration saniNoelTree';
-      tree.textContent=(d%2===0)?'🎄✨':'🎄⭐';
-      tree.setAttribute('aria-hidden','true');
-      tree.style.setProperty('--left',(((d*43)+9)%96)+'%');
-      tree.style.setProperty('--deco-size',(17+(d%3)*4)+'px');
-      tree.style.setProperty('--opacity',(0.82+(d%3)*0.06).toFixed(2));
-      tree.style.setProperty('--duration',(9+(d%6)*1.2)+'s');
-      tree.style.setProperty('--delay',(-1*(d%9))+'s');
-      tree.style.setProperty('--drift',(((d%5)-2)*18)+'px');
-      layer.appendChild(tree);
-    }
+    /* Père Noël qui tombe avec les flocons. */
     for(var p=0;p<6;p++){
       var santa=document.createElement('span');
       santa.className='saniNoelFallingDecoration saniNoelSanta';
@@ -21079,7 +21066,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
   will-change:transform;
   pointer-events:none;
 }
-#saniNoelSnow .saniNoelTree{filter:drop-shadow(0 1px 2px rgba(0,0,0,.22))}
 #saniNoelSnow .saniNoelSanta{filter:drop-shadow(0 1px 2px rgba(0,0,0,.2))}
 @media(prefers-reduced-motion:reduce){
   #saniNoelSnow .saniNoelFallingDecoration{animation:none;display:none}
@@ -21087,37 +21073,39 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
 </style>
 
 
-<style id="sanistock-noel-sapins-decores">
-#saniNoelSnow .saniNoelTree{
-  font-size:calc(var(--deco-size) + 2px);
-  filter:drop-shadow(0 2px 3px rgba(0,0,0,.24))
-         drop-shadow(0 0 3px rgba(255,220,90,.32));
-}
-</style>
+
 
 
 <style id="sanistock-noel-neige-sur-boutons">
-/* Neige blanche douce accumulée sur le haut des carrés de l'accueil */
+/* Neige poudreuse accumulée naturellement sur le bord supérieur des boutons */
 #homePage .homeButton4{position:relative;overflow:visible}
 #homePage .homeButton4 .saniNoelSnowCap{
-  position:absolute;
-  z-index:25;
-  pointer-events:none;
-  left:0;right:0;top:-3px;
-  height:12px;
+  position:absolute;z-index:25;pointer-events:none;
+  left:-2px;right:-2px;top:-7px;height:20px;
+  border-radius:50% 48% 42% 38% / 65% 70% 35% 38%;
   background:
-    radial-gradient(ellipse at 9% 100%,#fff 0 42%,transparent 45%),
-    radial-gradient(ellipse at 29% 100%,#f8fcff 0 48%,transparent 51%),
-    radial-gradient(ellipse at 54% 100%,#fff 0 46%,transparent 49%),
-    radial-gradient(ellipse at 78% 100%,#f7fbff 0 48%,transparent 51%),
-    linear-gradient(to bottom,#fff 0 34%,rgba(255,255,255,.92) 35% 58%,transparent 60%);
-  filter:drop-shadow(0 2px 2px rgba(30,65,100,.22));
-  border-radius:9px 9px 4px 4px;
+    radial-gradient(ellipse at 8% 76%,#fff 0 19%,rgba(255,255,255,.96) 20% 27%,transparent 29%),
+    radial-gradient(ellipse at 24% 53%,#fff 0 22%,#f8fcff 23% 34%,transparent 36%),
+    radial-gradient(ellipse at 43% 68%,#fff 0 25%,#f7fbff 26% 36%,transparent 38%),
+    radial-gradient(ellipse at 65% 55%,#fff 0 23%,#f7fbff 24% 34%,transparent 36%),
+    radial-gradient(ellipse at 86% 72%,#fff 0 20%,#f8fcff 21% 31%,transparent 33%),
+    linear-gradient(to bottom,rgba(255,255,255,.99) 0 25%,rgba(239,248,255,.97) 43%,rgba(255,255,255,.72) 66%,transparent 82%);
+  filter:drop-shadow(0 3px 2px rgba(20,48,75,.28));
+}
+#homePage .homeButton4 .saniNoelSnowCap:before{
+  content:"";position:absolute;left:5%;right:5%;top:2px;height:7px;
+  border-radius:50%;
+  background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.92) 55%,rgba(220,237,250,.25) 100%);
+  box-shadow:0 1px 2px rgba(255,255,255,.9);
+}
+#homePage .homeButton4 .saniNoelSnowCap:after{
+  content:"";position:absolute;left:12%;right:13%;top:10px;height:3px;
+  border-radius:50%;background:rgba(255,255,255,.82);filter:blur(1px);
 }
 #saniNoelSnow .saniNoelFlakeExtra{
-  text-shadow:0 0 7px rgba(255,255,255,.95),0 0 2px rgba(150,205,255,.55);
+  text-shadow:0 0 7px rgba(255,255,255,.98),0 0 2px rgba(150,205,255,.55);
 }
 @media(max-width:600px){
-  #homePage .homeButton4 .saniNoelSnowCap{height:10px;top:-2px}
+  #homePage .homeButton4 .saniNoelSnowCap{height:17px;top:-6px}
 }
-
+</style>
