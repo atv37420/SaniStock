@@ -20770,6 +20770,62 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
   window.addEventListener('pageshow',appliquerDecoNoel);
 })();
 </script>
+
+<style id="sanistock-noel-visuel-identique">
+/* Habillage cadeau plus proche du visuel validé : gros nœud, rubans et neige. */
+#homePage.saniNoelActive .homeButtons4 > .homeButton4{
+  border-radius:22px!important;
+  border:1px solid rgba(255,255,255,.55)!important;
+  box-shadow:0 9px 20px rgba(0,0,0,.34),inset 0 0 0 2px rgba(255,255,255,.22),inset 0 -9px 0 rgba(255,255,255,.13)!important;
+  background-image:radial-gradient(circle at 16% 58%,rgba(255,255,255,.88) 0 1px,transparent 2px),radial-gradient(circle at 83% 67%,rgba(255,255,255,.8) 0 1px,transparent 2px),radial-gradient(circle at 75% 25%,rgba(255,255,255,.72) 0 1px,transparent 2px)!important;
+}
+#homePage.saniNoelActive .homeButtons4 > .homeButton4 .saniGiftRibbonV{
+  top:0!important;bottom:0!important;left:calc(50% - 7px)!important;width:14px!important;
+  background:linear-gradient(90deg,#9d071b 0%,#ed2439 28%,#ff7b83 49%,#d5142b 72%,#8d0718 100%)!important;
+  box-shadow:0 0 5px rgba(0,0,0,.3),inset 0 0 2px rgba(255,255,255,.5)!important;
+}
+#homePage.saniNoelActive .homeButtons4 > .homeButton4 .saniGiftRibbonH{
+  top:17px!important;height:11px!important;left:0!important;right:0!important;
+  background:linear-gradient(180deg,#ff9aa0 0%,#f32c42 35%,#b20b20 100%)!important;
+  box-shadow:0 2px 4px rgba(0,0,0,.28)!important;
+}
+#homePage.saniNoelActive .homeButtons4 > .homeButton4 .saniGiftBow{
+  top:-17px!important;left:50%!important;width:66px!important;height:42px!important;
+  transform:translateX(-50%)!important;filter:drop-shadow(0 3px 2px rgba(0,0,0,.32))!important;
+}
+#homePage.saniNoelActive .homeButtons4 > .homeButton4 .saniGiftBow:before,
+#homePage.saniNoelActive .homeButtons4 > .homeButton4 .saniGiftBow:after{
+  top:2px!important;width:32px!important;height:25px!important;
+  background:linear-gradient(145deg,#ffb1b5 0%,#f22d43 48%,#a90920 100%)!important;
+  border:2px solid #ffe6a3!important;
+  box-shadow:0 2px 4px rgba(0,0,0,.28),inset 0 1px 2px rgba(255,255,255,.45)!important;
+}
+#homePage.saniNoelActive .homeButtons4 > .homeButton4 .saniGiftBow:before{left:0!important;border-radius:90% 18% 78% 24%!important;transform:rotate(18deg)!important}
+#homePage.saniNoelActive .homeButtons4 > .homeButton4 .saniGiftBow:after{right:0!important;border-radius:18% 90% 24% 78%!important;transform:rotate(-18deg)!important}
+#homePage.saniNoelActive .homeButtons4 > .homeButton4 .saniGiftBow i{
+  left:26px!important;top:15px!important;width:14px!important;height:14px!important;
+  background:radial-gradient(circle at 30% 25%,#fff8d8,#ffc94d 48%,#a95b08 100%)!important;
+  border:1.5px solid #fff0bd!important;box-shadow:0 1px 3px rgba(0,0,0,.3)!important;
+}
+#homePage.saniNoelActive .homeButtons4 > .homeButton4 .saniGiftSnowCap{
+  top:-2px!important;height:17px!important;left:-1px!important;right:-1px!important;
+  border-radius:20px 20px 45% 45%!important;
+  background:radial-gradient(ellipse at 8% 30%,#fff 0 8px,transparent 9px),radial-gradient(ellipse at 25% 5%,#fff 0 10px,transparent 11px),radial-gradient(ellipse at 48% 22%,#fff 0 9px,transparent 10px),radial-gradient(ellipse at 72% 4%,#fff 0 11px,transparent 12px),radial-gradient(ellipse at 94% 28%,#fff 0 9px,transparent 10px),linear-gradient(180deg,#fff 0%,#e9f6ff 55%,rgba(255,255,255,.08) 100%)!important;
+  filter:drop-shadow(0 3px 2px rgba(0,0,0,.22))!important;opacity:1!important;
+}
+#homePage.saniNoelActive .homeButtons4 > .homeButton4 .homeButtonIcon,
+#homePage.saniNoelActive .homeButtons4 > .homeButton4 .homeButtonTitle,
+#homePage.saniNoelActive .homeButtons4 > .homeButton4 .homeButtonDesc{z-index:6!important;text-shadow:0 1px 2px rgba(0,0,0,.22)!important}
+#homePage.saniNoelActive .homeButtons4 > .homeButton4 .homeButtonIcon{margin-top:13px!important}
+#saniNoelSnow span{font-weight:700!important;text-shadow:0 0 7px #fff,0 0 12px rgba(255,255,255,.7)!important}
+@media(max-width:700px){
+ #homePage.saniNoelActive .homeButtons4 > .homeButton4 .saniGiftBow{top:-13px!important;transform:translateX(-50%) scale(.82)!important}
+ #homePage.saniNoelActive .homeButtons4 > .homeButton4 .saniGiftRibbonV{width:9px!important;left:calc(50% - 4.5px)!important}
+ #homePage.saniNoelActive .homeButtons4 > .homeButton4 .saniGiftRibbonH{top:13px!important;height:8px!important}
+ #homePage.saniNoelActive .homeButtons4 > .homeButton4 .homeButtonIcon{margin-top:9px!important}
+}
+</style>
+
 </body>
 </html>
 <!-- SaniStock 1.1.114 : réactions multiples sur les publications. -->
