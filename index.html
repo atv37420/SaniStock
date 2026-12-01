@@ -20707,27 +20707,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
   100% {transform:translate3d(var(--drift),calc(100vh + 55px),0) rotate(360deg)}
 }
 
-/* La neige s'accumule progressivement en bas de l'écran */
-#saniNoelSnow .saniNoelSnowBank{
-  position:absolute;left:-4%;right:-4%;bottom:0;height:var(--snow-level,0px);
-  min-height:0;
-  background:
-    radial-gradient(ellipse at 8% 100%,#fff 0 42%,transparent 72%),
-    radial-gradient(ellipse at 26% 100%,#f8fcff 0 48%,transparent 76%),
-    radial-gradient(ellipse at 49% 100%,#fff 0 46%,transparent 74%),
-    radial-gradient(ellipse at 73% 100%,#f8fcff 0 49%,transparent 76%),
-    radial-gradient(ellipse at 94% 100%,#fff 0 44%,transparent 74%),
-    linear-gradient(180deg,rgba(255,255,255,.98),#edf7ff 55%,#dcecf8);
-  border-radius:55% 48% 0 0 / 22% 25% 0 0;
-  filter:drop-shadow(0 -3px 5px rgba(255,255,255,.65));
-  transition:height 1.2s ease-out;
-}
-#saniNoelSnow .saniNoelSettled{
-  position:absolute;bottom:var(--settle-bottom,2px);left:var(--settle-left);
-  color:#fff;font-size:var(--settle-size);line-height:1;
-  opacity:.95;text-shadow:0 0 4px rgba(255,255,255,.9);
-  pointer-events:none;
-}
+/* Les flocons traversent l'écran sans former de tas en bas. */
 #saniNoelSnow .saniNoelFlake.saniNoelFalling{
   animation-iteration-count:1;
 }
@@ -20748,31 +20728,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
     var layer=document.createElement('div');
     layer.id='saniNoelSnow';
     layer.setAttribute('aria-hidden','true');
-    var snowBank=document.createElement('div');
-    snowBank.className='saniNoelSnowBank';
-    snowBank.setAttribute('aria-hidden','true');
-    layer.appendChild(snowBank);
-    var landedCount=0;
-    function faireAccumuler(flake){
-      flake.addEventListener('animationend',function(){
-        landedCount++;
-        var settled=document.createElement('span');
-        settled.className='saniNoelSettled';
-        settled.textContent=(landedCount%4===0)?'❄':'•';
-        settled.style.setProperty('--settle-left',(((landedCount*37)+11)%100)+'%');
-        settled.style.setProperty('--settle-size',(5+(landedCount%5)*4)+'px');
-        settled.style.setProperty('--settle-bottom',(2+(landedCount%8)*3)+'px');
-        layer.appendChild(settled);
-        var height=Math.min(145,Math.floor(landedCount/2.2));
-        snowBank.style.setProperty('--snow-level',height+'px');
-        /* Le flocon repart du haut après avoir laissé sa trace dans le tas. */
-        flake.style.animation='none';
-        flake.style.top='-30px';
-        flake.style.transform='translate3d(0,0,0)';
-        void flake.offsetWidth;
-        flake.style.animation='';
-      });
-    }
     for(var i=0;i<34;i++){
       var flake=document.createElement('span');
       flake.className='saniNoelFlake';
@@ -20783,8 +20738,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
       flake.style.setProperty('--duration',(7+(i%8)*1.3)+'s');
       flake.style.setProperty('--delay',(-1*(i%12))+'s');
       flake.style.setProperty('--drift',(((i%7)-3)*17)+'px');
-      flake.classList.add('saniNoelFalling');
-      faireAccumuler(flake);
       layer.appendChild(flake);
     }
 
@@ -20799,8 +20752,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
       extra.style.setProperty('--duration',(6+(f%11)*1.1)+'s');
       extra.style.setProperty('--delay',(-1*(f%15))+'s');
       extra.style.setProperty('--drift',(((f%9)-4)*13)+'px');
-      extra.classList.add('saniNoelFalling');
-      faireAccumuler(extra);
       layer.appendChild(extra);
     }
 
@@ -21324,3 +21275,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
   }else{poserGuirlande();}
 })();
 </script>
+
+<style id="sanistock-noel-sans-accumulation">
+#saniNoelSnow .saniNoelSnowBank,
+#saniNoelSnow .saniNoelSettled{display:none!important}
+</style>
