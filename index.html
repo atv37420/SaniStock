@@ -20755,23 +20755,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
       layer.appendChild(extra);
     }
 
-    /* Cadeaux de Noël qui tombent, avec plusieurs tailles et couleurs. */
-    var giftEmojis=['🎁','🎀'];
-    for(var g=0;g<9;g++){
-      var gift=document.createElement('span');
-      gift.className='saniNoelGift';
-      gift.textContent=giftEmojis[g%giftEmojis.length];
-      gift.setAttribute('aria-hidden','true');
-      gift.style.setProperty('--gift-left',(((g*41)+13)%96)+'%');
-      gift.style.setProperty('--gift-size',(20+(g%4)*9)+'px');
-      gift.style.setProperty('--gift-opacity',(0.78+(g%3)*0.1).toFixed(2));
-      gift.style.setProperty('--gift-duration',(13+(g%5)*2.5)+'s');
-      gift.style.setProperty('--gift-delay',(-1*(g%9)*2)+'s');
-      gift.style.setProperty('--gift-drift',(((g%5)-2)*24)+'px');
-      layer.appendChild(gift);
-    }
-
-    /* Seuls les flocons et les cadeaux tombent à l'écran. */
+    /* Seuls les flocons de neige tombent à l'écran. */
     home.appendChild(layer);
   }
 
@@ -20783,6 +20767,49 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
 })();
 </script>
 
+
+<style id="sanistock-noel-cadeaux-seuls">
+.saniNoelGiftOnly{
+  position:fixed; top:-48px; z-index:9998; pointer-events:none;
+  font-size:var(--gift-size,24px); line-height:1;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.18));
+  animation:saniNoelGiftFall var(--gift-duration,11s) linear forwards;
+}
+@keyframes saniNoelGiftFall{
+  0%{transform:translate3d(0,-5vh,0) rotate(-12deg);opacity:0}
+  8%{opacity:1}
+  92%{opacity:1}
+  100%{transform:translate3d(var(--gift-drift,35px),110vh,0) rotate(28deg);opacity:0}
+}
+@media (prefers-reduced-motion: reduce){.saniNoelGiftOnly{animation:none;display:none}}
+</style>
+<script id="sanistock-noel-cadeaux-seuls-script">
+(function(){
+  function startSaniNoelGifts(){
+    if(window.__saniNoelGiftOnlyStarted) return;
+    window.__saniNoelGiftOnlyStarted=true;
+    var gifts=['🎁'];
+    function dropGift(){
+      if(document.hidden) return;
+      var gift=document.createElement('span');
+      gift.className='saniNoelGiftOnly';
+      gift.textContent=gifts[0];
+      gift.setAttribute('aria-hidden','true');
+      gift.style.left=(3+Math.random()*92)+'vw';
+      gift.style.setProperty('--gift-size',(18+Math.random()*17)+'px');
+      gift.style.setProperty('--gift-duration',(9+Math.random()*7)+'s');
+      gift.style.setProperty('--gift-drift',(-35+Math.random()*70)+'px');
+      document.body.appendChild(gift);
+      gift.addEventListener('animationend',function(){gift.remove();},{once:true});
+      setTimeout(function(){if(gift.isConnected)gift.remove();},18000);
+    }
+    dropGift();
+    setInterval(dropGift,1250);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',startSaniNoelGifts,{once:true});
+  else startSaniNoelGifts();
+})();
+</script>
 </body>
 </html>
 <!-- SaniStock 1.1.114 : réactions multiples sur les publications. -->
@@ -21188,7 +21215,100 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
 </style>
 
 
-
+<!-- Guirlande lumineuse de Noël sur le haut de l'écran d'accueil -->
+<style id="sanistock-guirlande-noel">
+#homePage{position:relative}
+#homePage #saniNoelGarland{
+  position:absolute;top:16px;left:0;right:0;height:54px;
+  z-index:90;pointer-events:none;overflow:visible;
+}
+#saniNoelGarland .saniGarlandWire{
+  position:absolute;left:1%;right:1%;top:0;width:98%;height:39px;
+  overflow:visible;
+}
+#saniNoelGarland .saniGarlandBulb{
+  position:absolute;top:var(--bulb-top);left:var(--bulb-left);
+  width:11px;height:16px;border-radius:48% 48% 55% 55%;
+  background:var(--bulb-color);
+  box-shadow:0 0 5px 2px var(--bulb-glow),0 0 12px 4px var(--bulb-glow);
+  transform:translateX(-50%) rotate(var(--bulb-tilt));
+  animation:saniGarlandGlow var(--bulb-speed) ease-in-out infinite alternate;
+}
+#saniNoelGarland .saniGarlandBulb:before{
+  content:"";position:absolute;top:-3px;left:3px;width:5px;height:4px;
+  border-radius:2px 2px 0 0;background:#34404a;
+}
+#saniNoelGarland .saniGarlandBulb:after{
+  content:"";position:absolute;top:2px;left:2px;width:3px;height:5px;
+  border-radius:50%;background:rgba(255,255,255,.82);filter:blur(.3px);
+}
+@keyframes saniGarlandGlow{
+  from{opacity:.68;filter:brightness(.85)}
+  to{opacity:1;filter:brightness(1.35)}
+}
+@media(max-width:600px){
+  #homePage #saniNoelGarland{top:12px;height:44px}
+  #saniNoelGarland .saniGarlandWire{height:32px}
+  #saniNoelGarland .saniGarlandBulb{width:8px;height:12px}
+  #saniNoelGarland .saniGarlandBulb:before{left:2px;width:4px;height:3px;top:-2px}
+  #saniNoelGarland .saniGarlandBulb:after{width:2px;height:4px;left:2px}
+}
+@media(prefers-reduced-motion:reduce){
+  #saniNoelGarland .saniGarlandBulb{animation:none}
+}
+</style>
+<script id="sanistock-guirlande-noel-script">
+(function(){
+  function poserGuirlande(){
+    if(new Date().getMonth()!==11)return;
+    var home=document.getElementById('homePage');
+    if(!home || home.querySelector('#saniNoelGarland'))return;
+    var garland=document.createElement('div');
+    garland.id='saniNoelGarland';
+    garland.setAttribute('aria-hidden','true');
+    var wire=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    wire.setAttribute('class','saniGarlandWire');
+    wire.setAttribute('viewBox','0 0 1000 40');
+    wire.setAttribute('preserveAspectRatio','none');
+    var path=document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d','M0 8 Q125 40 250 8 Q375 -24 500 8 Q625 40 750 8 Q875 -24 1000 8');
+    path.setAttribute('fill','none');
+    path.setAttribute('stroke','#263b35');
+    path.setAttribute('stroke-width','3');
+    path.setAttribute('stroke-linecap','round');
+    wire.appendChild(path);
+    garland.appendChild(wire);
+    var colors=[
+      ['#ff3038','rgba(255,35,45,.85)'],
+      ['#35e56a','rgba(30,255,95,.85)'],
+      ['#399bff','rgba(45,140,255,.9)'],
+      ['#ffe34a','rgba(255,220,35,.9)']
+    ];
+    for(var i=0;i<32;i++){
+      var bulb=document.createElement('span');
+      var c=colors[i%4];
+      bulb.className='saniGarlandBulb';
+      bulb.style.setProperty('--bulb-left',(2+i*96/31)+'%');
+      var x=(2+i*96/31)/100*1000;
+      var segment=Math.floor(x/250);
+      var t=(x-segment*250)/250;
+      var controlY=(segment%2===0)?40:-24;
+      var y=8+2*(1-t)*t*(controlY-8);
+      bulb.style.setProperty('--bulb-top',y+'px');
+      bulb.style.setProperty('--bulb-color',c[0]);
+      bulb.style.setProperty('--bulb-glow',c[1]);
+      bulb.style.setProperty('--bulb-tilt',((i%3)-1)*8+'deg');
+      bulb.style.setProperty('--bulb-speed',(0.65+(i%5)*0.22)+'s');
+      bulb.style.animationDelay=(-(i%7)*0.18)+'s';
+      garland.appendChild(bulb);
+    }
+    home.appendChild(garland);
+  }
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',poserGuirlande,{once:true});
+  }else{poserGuirlande();}
+})();
+</script>
 
 <style id="sanistock-noel-sans-accumulation">
 #saniNoelSnow .saniNoelSnowBank,
@@ -21196,21 +21316,4 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
 </style>
 
 
-<style id="sanistock-noel-cadeaux-tombants">
-#saniNoelSnow .saniNoelGift{
-  position:absolute;top:-42px;left:var(--gift-left);
-  font-family:Arial,sans-serif;font-size:var(--gift-size);
-  line-height:1;opacity:var(--gift-opacity);
-  filter:drop-shadow(0 2px 3px rgba(0,0,0,.24));
-  animation:saniNoelGiftFall var(--gift-duration) linear var(--gift-delay) infinite;
-  will-change:transform;
-}
-@keyframes saniNoelGiftFall{
-  0%{transform:translate3d(0,-45px,0) rotate(-12deg)}
-  50%{transform:translate3d(var(--gift-drift),50vh,0) rotate(12deg)}
-  100%{transform:translate3d(calc(var(--gift-drift) * -0.5),110vh,0) rotate(28deg)}
-}
-@media(prefers-reduced-motion:reduce){
-  #saniNoelSnow .saniNoelGift{animation:none;display:none}
-}
-</style>
+
