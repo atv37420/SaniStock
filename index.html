@@ -20740,7 +20740,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
     for(var d=0;d<7;d++){
       var tree=document.createElement('span');
       tree.className='saniNoelFallingDecoration saniNoelTree';
-      tree.textContent='🎄';
+      tree.textContent=(d%2===0)?'🎄✨':'🎄⭐';
       tree.setAttribute('aria-hidden','true');
       tree.style.setProperty('--left',(((d*43)+9)%96)+'%');
       tree.style.setProperty('--deco-size',(17+(d%3)*4)+'px');
@@ -21060,6 +21060,15 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
 #saniNoelSnow .saniNoelSanta{filter:drop-shadow(0 1px 2px rgba(0,0,0,.2))}
 @media(prefers-reduced-motion:reduce){
   #saniNoelSnow .saniNoelFallingDecoration{animation:none;display:none}
+}
+</style>
+
+
+<style id="sanistock-noel-sapins-decores">
+#saniNoelSnow .saniNoelTree{
+  font-size:calc(var(--deco-size) + 2px);
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.24))
+         drop-shadow(0 0 3px rgba(255,220,90,.32));
 }
 </style>
 
