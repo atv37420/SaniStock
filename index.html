@@ -21109,3 +21109,77 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
   #homePage .homeButton4 .saniNoelSnowCap{height:17px;top:-6px}
 }
 </style>
+
+
+
+<style id="sanistock-noel-neige-boutons-realiste">
+/* Couche de neige fraîche : petits amas irréguliers, matière granuleuse et ombre portée */
+#homePage .homeButton4{
+  position:relative!important;
+  overflow:visible!important;
+}
+#homePage .homeButton4 .saniNoelSnowCap{
+  position:absolute!important;
+  z-index:25!important;
+  pointer-events:none!important;
+  left:-3px!important;
+  right:-3px!important;
+  top:-5px!important;
+  height:19px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:
+    radial-gradient(ellipse 13px 7px at 7% 72%,#fff 0 72%,rgba(255,255,255,0) 100%),
+    radial-gradient(ellipse 19px 9px at 23% 57%,#fff 0 70%,rgba(255,255,255,0) 100%),
+    radial-gradient(ellipse 16px 8px at 42% 70%,#fff 0 72%,rgba(255,255,255,0) 100%),
+    radial-gradient(ellipse 21px 10px at 63% 55%,#fff 0 72%,rgba(255,255,255,0) 100%),
+    radial-gradient(ellipse 17px 8px at 84% 69%,#fff 0 72%,rgba(255,255,255,0) 100%),
+    linear-gradient(180deg,#fff 0%,#f9fcff 35%,#e9f3fb 72%,rgba(225,239,250,.1) 100%);
+  background-repeat:no-repeat;
+  filter:drop-shadow(0 2px 1px rgba(255,255,255,.8))
+         drop-shadow(0 4px 3px rgba(7,28,54,.34))!important;
+}
+/* Micro-cristaux et petits reliefs visibles dans la neige */
+#homePage .homeButton4 .saniNoelSnowCap:before{
+  content:""!important;
+  position:absolute!important;
+  inset:1px 2px 5px!important;
+  height:auto!important;
+  border-radius:45% 52% 38% 42% / 65% 72% 30% 35%!important;
+  background:
+    radial-gradient(circle at 8% 38%,rgba(255,255,255,.98) 0 1px,transparent 1.8px),
+    radial-gradient(circle at 17% 72%,rgba(190,213,231,.55) 0 .8px,transparent 1.7px),
+    radial-gradient(circle at 29% 30%,rgba(255,255,255,.95) 0 1.2px,transparent 2px),
+    radial-gradient(circle at 38% 68%,rgba(183,210,232,.55) 0 1px,transparent 1.8px),
+    radial-gradient(circle at 53% 34%,rgba(255,255,255,.95) 0 1px,transparent 1.8px),
+    radial-gradient(circle at 68% 72%,rgba(180,207,229,.5) 0 1px,transparent 1.8px),
+    radial-gradient(circle at 79% 31%,rgba(255,255,255,.98) 0 1.2px,transparent 2px),
+    radial-gradient(circle at 92% 63%,rgba(185,211,231,.55) 0 .9px,transparent 1.8px),
+    linear-gradient(180deg,rgba(255,255,255,.88),rgba(235,245,253,.28))!important;
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.95)!important;
+  filter:none!important;
+}
+/* Bord irrégulier avec quelques petites retombées de neige sur la façade */
+#homePage .homeButton4 .saniNoelSnowCap:after{
+  content:""!important;
+  position:absolute!important;
+  left:4%!important;
+  right:5%!important;
+  top:11px!important;
+  height:7px!important;
+  border-radius:0 0 45% 55%!important;
+  background:
+    radial-gradient(ellipse 5px 5px at 12% 0%,#f8fcff 0 85%,transparent 100%),
+    radial-gradient(ellipse 4px 7px at 37% 0%,#fff 0 85%,transparent 100%),
+    radial-gradient(ellipse 6px 5px at 67% 0%,#f7fbff 0 85%,transparent 100%),
+    radial-gradient(ellipse 4px 6px at 88% 0%,#fff 0 85%,transparent 100%);
+  filter:drop-shadow(0 2px 1px rgba(10,35,60,.2))!important;
+}
+@media(max-width:600px){
+  #homePage .homeButton4 .saniNoelSnowCap{
+    top:-4px!important;
+    height:16px!important;
+  }
+  #homePage .homeButton4 .saniNoelSnowCap:after{top:9px!important;height:6px!important}
+}
+</style>
