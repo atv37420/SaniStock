@@ -20737,13 +20737,13 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
     }
 
     /* Renfort de neige : flocons plus nombreux, avec plusieurs tailles. */
-    for(var f=0;f<42;f++){
+    for(var f=0;f<78;f++){
       var extra=document.createElement('span');
       extra.className='saniNoelFlake saniNoelFlakeExtra';
-      extra.textContent=(f%4===0)?'❄':(f%4===1?'✻':'•');
+      extra.textContent=(f%5===0)?'❄':(f%5===1?'❅':(f%5===2?'✻':'❄'));
       extra.style.setProperty('--left',(((f*29)+7)%100)+'%');
-      extra.style.setProperty('--size',(f%5===0?17+(f%3)*3:(f%3===0?11+(f%4)*2:4+(f%4)*2))+'px');
-      extra.style.setProperty('--opacity',(0.3+(f%7)*0.09).toFixed(2));
+      extra.style.setProperty('--size',(f%7===0?30+(f%4)*4:(f%4===0?21+(f%3)*4:(f%3===0?13+(f%4)*3:7+(f%5)*3)))+'px');
+      extra.style.setProperty('--opacity',(0.48+(f%6)*0.085).toFixed(2));
       extra.style.setProperty('--duration',(6+(f%11)*1.1)+'s');
       extra.style.setProperty('--delay',(-1*(f%15))+'s');
       extra.style.setProperty('--drift',(((f%9)-4)*13)+'px');
@@ -20764,15 +20764,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
       santa.style.setProperty('--drift',(((p%5)-2)*20)+'px');
       layer.appendChild(santa);
     }
-    /* Petite couche de neige posée sur le bord supérieur de chaque bouton. */
-    home.querySelectorAll('.homeButton4').forEach(function(btn){
-      if(!btn.querySelector('.saniNoelSnowCap')){
-        var cap=document.createElement('span');
-        cap.className='saniNoelSnowCap';
-        cap.setAttribute('aria-hidden','true');
-        btn.appendChild(cap);
-      }
-    });
+    /* Aucun dépôt de neige sur les boutons : flocons uniquement. */
     home.appendChild(layer);
   }
 
@@ -21182,4 +21174,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
   }
   #homePage .homeButton4 .saniNoelSnowCap:after{top:9px!important;height:6px!important}
 }
+</style>
+
+<style id="sanistock-noel-sans-neige-boutons">
+#homePage .homeButton4 .saniNoelSnowCap{display:none!important}
 </style>
