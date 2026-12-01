@@ -21083,3 +21083,70 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
 #homePage .saniNoelCrossHat{background-position:center center!important;background-size:contain!important}
 #homePage .homeButton4 .saniNoelHat{background-position:center center!important;background-size:contain!important}
 </style>
+
+
+<style id="sanistock-noel-reference-placement">
+/* Gros bonnet : même emplacement que la photo de référence,
+   posé en diagonale sur le haut-gauche de la croix bleue. */
+#homePage .saniNoelCrossHat{
+  position:absolute !important;
+  left:6% !important;
+  right:auto !important;
+  top:2.5% !important;
+  width:67% !important;
+  height:30% !important;
+  transform:rotate(-10deg) !important;
+  z-index:101 !important;
+  pointer-events:none !important;
+  background-position:center center !important;
+  background-repeat:no-repeat !important;
+  background-size:contain !important;
+}
+
+/* Petits bonnets : angle supérieur droit de chaque carré,
+   légèrement débordants comme sur la capture de référence. */
+#homePage .homeButtons4 > .homeButton4 .saniNoelHat{
+  position:absolute !important;
+  top:-5px !important;
+  right:-5px !important;
+  left:auto !important;
+  width:53px !important;
+  height:46px !important;
+  transform:rotate(8deg) !important;
+  z-index:100 !important;
+  pointer-events:none !important;
+  background-position:center center !important;
+  background-repeat:no-repeat !important;
+  background-size:contain !important;
+}
+
+@media(max-width:700px){
+  #homePage .saniNoelCrossHat{
+    left:6% !important;
+    top:2.5% !important;
+    width:67% !important;
+    height:30% !important;
+  }
+  #homePage .homeButtons4 > .homeButton4 .saniNoelHat{
+    top:-4px !important;
+    right:-5px !important;
+    width:49px !important;
+    height:43px !important;
+  }
+}
+@media(max-width:390px){
+  #homePage .saniNoelCrossHat{
+    left:5% !important;
+    top:2.5% !important;
+    width:69% !important;
+    height:29% !important;
+  }
+  #homePage .homeButtons4 > .homeButton4 .saniNoelHat{
+    top:-3px !important;
+    right:-4px !important;
+    width:45px !important;
+    height:40px !important;
+  }
+}
+</style>
+
