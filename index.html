@@ -2574,6 +2574,56 @@ button.settingsAction.secondary:hover,
   background-image: none !important;
 }
 </style>
+
+<style id="sanistock-noel-bonnets-flocons">
+/* Décoration de Noël sur les boutons de l'accueil uniquement */
+#homePage .homeButtons4 > .homeButton4{position:relative!important;isolation:isolate;}
+#homePage .homeButtons4 > .homeButton4::before{
+  content:"";position:absolute;z-index:5;pointer-events:none;
+  top:-2px;left:7px;width:42px;height:31px;
+  background:#d7192d;
+  clip-path:polygon(5% 100%,18% 63%,36% 34%,58% 12%,78% 0,74% 40%,100% 65%,100% 100%);
+  border-radius:9px 10px 3px 3px;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.35));
+}
+#homePage .homeButtons4 > .homeButton4::after{
+  content:"";position:absolute;z-index:6;pointer-events:none;
+  top:20px;left:5px;width:43px;height:10px;
+  border-radius:999px;
+  background:linear-gradient(180deg,#fff 0%,#e8f4ff 100%);
+  box-shadow:0 2px 3px rgba(0,0,0,.22);
+}
+/* Petit pompon blanc du bonnet */
+#homePage .homeButtons4 > .homeButton4 .homeButtonIcon{position:relative;z-index:1}
+#homePage .homeButtons4 > .homeButton4{overflow:hidden!important}
+#homePage .homeButtons4 > .homeButton4 .homeButtonTitle,
+#homePage .homeButtons4 > .homeButton4 .homeButtonDesc{position:relative;z-index:1}
+#homePage .homeButtons4 > .homeButton4 .homeButtonTitle::before{
+  content:"";position:absolute;left:1px;top:-21px;width:10px;height:10px;
+  border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);
+}
+/* Chute légère de flocons sur l'écran d'accueil, sans bloquer les clics */
+#homePage{position:relative}
+#homePage::after{
+  content:"❄  ·   ❅     ❄   ·     ❅   ❄";
+  position:absolute;inset:-35px 0 0;z-index:30;pointer-events:none;
+  color:rgba(255,255,255,.82);font-size:15px;letter-spacing:13px;
+  line-height:90px;white-space:normal;word-spacing:20px;
+  text-shadow:0 0 5px rgba(255,255,255,.65);
+  background-image:
+    radial-gradient(2px 2px at 18px 25px,rgba(255,255,255,.9) 98%,transparent),
+    radial-gradient(2px 2px at 75px 95px,rgba(255,255,255,.8) 98%,transparent),
+    radial-gradient(1.5px 1.5px at 130px 45px,rgba(255,255,255,.85) 98%,transparent),
+    radial-gradient(2px 2px at 165px 150px,rgba(255,255,255,.8) 98%,transparent);
+  background-size:190px 190px,230px 230px,170px 170px,260px 260px;
+  animation:saniNoelSnowFall 11s linear infinite;
+}
+@keyframes saniNoelSnowFall{
+  from{background-position:0 -190px,40px -230px,90px -170px,130px -260px;transform:translateY(-15px)}
+  to{background-position:35px 760px,5px 690px,125px 820px,85px 730px;transform:translateY(15px)}
+}
+@media(prefers-reduced-motion:reduce){#homePage::after{animation:none}}
+</style>
 </head>
 <body>
 <div aria-live="polite" id="employeeLoginOverlay">
@@ -20679,69 +20729,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
   }
 })();
 </script>
-
-<style id="sanistock-noel-bonnets-neige">
-/* Décoration de décembre : bonnets de Père Noël, sans rubans ni paquets cadeaux. */
-#homePage .homeButtons4 > .homeButton4 {
-  position:relative!important;
-  overflow:hidden!important;
-}
-#homePage .homeButtons4 > .homeButton4::after {
-  content:""!important;
-  position:absolute!important;
-  top:1px!important;
-  right:1px!important;
-  width:clamp(34px,4.2vw,52px)!important;
-  height:clamp(30px,3.8vw,46px)!important;
-  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%2080%27%3E%3Cpath%20d%3D%27M18%2057%20Q30%2018%2068%208%20Q72%2034%2086%2055%20Z%27%20fill%3D%27%23d7192d%27%20stroke%3D%27%239d1020%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cpath%20d%3D%27M17%2055%20Q48%2046%2088%2055%20L91%2068%20Q51%2059%2012%2069%20Z%27%20fill%3D%27%23fff%27%20stroke%3D%27%23d9e3ed%27%20stroke-width%3D%273%27%20stroke-linejoin%3D%27round%27%2F%3E%3Ccircle%20cx%3D%2769%27%20cy%3D%278%27%20r%3D%279%27%20fill%3D%27%23fff%27%20stroke%3D%27%23d9e3ed%27%20stroke-width%3D%272%27%2F%3E%3Cpath%20d%3D%27M27%2052%20Q48%2042%2071%2025%27%20fill%3D%27none%27%20stroke%3D%27%23f45b66%27%20stroke-width%3D%273%27%20opacity%3D%27.8%27%2F%3E%3C%2Fsvg%3E")!important;
-  background-repeat:no-repeat!important;
-  background-position:center!important;
-  background-size:contain!important;
-  z-index:6!important;
-  pointer-events:none!important;
-  filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))!important;
-}
-#homePage.saniNoelActif::after {
-  content:""!important;
-  position:fixed!important;
-  inset:0!important;
-  z-index:25!important;
-  pointer-events:none!important;
-  background-image:
-    radial-gradient(2px 2px at 12px 24px,rgba(255,255,255,.95) 98%,transparent),
-    radial-gradient(1.5px 1.5px at 72px 88px,rgba(255,255,255,.8) 98%,transparent),
-    radial-gradient(2.5px 2.5px at 145px 42px,rgba(255,255,255,.9) 98%,transparent),
-    radial-gradient(1.5px 1.5px at 205px 130px,rgba(255,255,255,.75) 98%,transparent);
-  background-size:230px 170px!important;
-  animation:saniNoelSnow 9s linear infinite!important;
-  opacity:.72!important;
-}
-@keyframes saniNoelSnow {
-  from {background-position:0 -170px}
-  to {background-position:0 170px}
-}
-@media(max-width:700px) {
-  #homePage .homeButtons4 > .homeButton4::after {
-    width:32px!important;height:29px!important;top:0!important;right:0!important;
-  }
-}
-@media(prefers-reduced-motion:reduce) {
-  #homePage.saniNoelActif::after {animation:none!important}
-}
-</style>
-<script id="sanistock-noel-auto-decembre">
-(function(){
-  function actualiserDecoNoel(){
-    var home=document.getElementById('homePage');
-    if(!home) return;
-    var maintenant=new Date();
-    home.classList.toggle('saniNoelActif',maintenant.getMonth()===11);
-  }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',actualiserDecoNoel);
-  else actualiserDecoNoel();
-})();
-</script>
-
 </body>
 </html>
 <!-- SaniStock 1.1.114 : réactions multiples sur les publications. -->
