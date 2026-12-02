@@ -1,13 +1,13 @@
 <!-- TAXI PDF FINAL - VALISE NOIR COORDONNEES SEPAREES -->
 <!-- TAXI PDF FINAL INTEGRE : taxi_template(3).pdf -->
-<!-- SaniStock version 1.1.148 : coffre ajouté à la désinfection journalière VSL et Taxi -->
+<!-- SaniStock version 1.1.149 : coffre ajouté à la désinfection journalière VSL et Taxi -->
 <!DOCTYPE html>
 
 <html lang="fr">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
-<title>SaniStock 1.1.134</title>
+<title>SaniStock 1.1.149</title>
 <link href="./manifest.json" rel="manifest"/>
 <!-- Icône SaniStock pour téléphone -->
 <link href="https://raw.githubusercontent.com/atv37420/SaniStock/main/0.png" rel="icon" type="image/png"/>
@@ -2777,12 +2777,25 @@ button.settingsAction.secondary:hover,
 <span aria-label="Nouvelles publications ou réponses" class="sanNewsUnreadBadge" hidden="" id="sanNewsUnreadBadge">1</span>
 </button>
 <button aria-label="Paramètres" class="homeButton4 settings4" id="homeSettingsButton" onclick="ouvrirParametres()" type="button"><span class="homeButtonIcon">⚙️</span><span class="homeButtonTitle">PARAMÈTRES</span><span class="homeButtonDesc">Gestion de l’application</span></button>
+<button aria-label="Calendrier de l’Avent SaniStock" class="homeButton4 sanAventHomeBtn" onclick="ouvrirCalendrierAventSaniStock()" type="button"><span class="homeButtonIcon">🎄</span><span class="homeButtonTitle">CALENDRIER DE NOËL</span><span class="homeButtonDesc">24 surprises personnalisées</span></button>
 </div>
 
 <div aria-live="polite" class="penseBeteAccueil" id="penseBeteAccueil">
 <div class="penseTitre">🚑 PENSE-BÊTE DU JOUR</div>
 <div class="penseTexte" id="penseBeteTexte">Malaise → contrôler les constantes et réaliser une glycémie si indiquée.</div>
 </div>
+</section>
+<section class="screen page" id="aventPage">
+  <div class="aventWrap">
+    <button class="back" onclick="showPage('homePage')" type="button">← Retour</button>
+    <header class="aventHeader"><div class="aventKicker">✨ ÉDITION NOËL 2026 ✨</div><h1>🎄 Le calendrier de l’Avent SaniStock</h1><p>Chaque salarié reçoit son propre mélange de surprises. Ouvre une case par jour !</p><div class="aventEmployee" id="aventEmployeeName"></div></header>
+    <div class="aventProgress" id="aventProgress">0 / 24 cases disponibles</div>
+    <div class="aventGrid" id="aventGrid" aria-label="Les 24 cases du calendrier"></div>
+    <p class="aventFoot">💙 Un calendrier, 24 jours, et une surprise différente pour chacun.</p>
+  </div>
+  <div class="aventModal" id="aventModal" role="dialog" aria-modal="true" aria-labelledby="aventModalTitle">
+    <div class="aventModalCard"><button class="aventClose" onclick="fermerCaseAvent()" aria-label="Fermer" type="button">✕</button><div class="aventModalEmoji" id="aventModalEmoji">🎁</div><div class="aventModalDay" id="aventModalDay"></div><h2 id="aventModalTitle"></h2><div class="aventModalText" id="aventModalText"></div><div class="aventQuiz" id="aventQuiz"></div><button class="aventOk" onclick="fermerCaseAvent()" type="button">Merci SaniStock ❤️</button></div>
+  </div>
 </section>
 <style>
 .memoChoices{max-width:900px;margin:24px auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:0 14px}
@@ -20680,95 +20693,93 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
 })();
 </script>
 
-<style id="sanistock-noel-decorations">
-/* Chute de neige légère sur l'écran d'accueil */
-#saniNoelSnow {
-  position:fixed;
-  inset:0;
-  z-index:45;
-  overflow:hidden;
-  pointer-events:none;
-}
-#saniNoelSnow .saniNoelFlake {
-  position:absolute;
-  top:-25px;
-  left:var(--left);
-  color:#fff;
-  opacity:var(--opacity);
-  font-family:Arial,sans-serif;
-  font-size:var(--size);
-  line-height:1;
-  text-shadow:0 0 5px rgba(255,255,255,.85);
-  animation:saniNoelFall var(--duration) linear var(--delay) infinite;
-  will-change:transform;
-}
-@keyframes saniNoelFall {
-  0% {transform:translate3d(0,-25px,0) rotate(0deg)}
-  100% {transform:translate3d(var(--drift),calc(100vh + 55px),0) rotate(360deg)}
-}
-
-/* Les flocons traversent l'écran sans former de tas en bas. */
-#saniNoelSnow .saniNoelFlake.saniNoelFalling{
-  animation-iteration-count:1;
-}
-@media(prefers-reduced-motion:reduce) {
-  #saniNoelSnow .saniNoelFlake {animation:none;display:none}
-}
+<style id="sanistock-avent-2026-styles">
+.sanAventHomeBtn{grid-column:2;justify-self:start;width:min(100%,104px);aspect-ratio:1/1;min-height:0;padding:8px 5px;border-radius:15px;background:linear-gradient(145deg,#173e70,#071d3b 70%,#a87924)!important;border:1px solid rgba(255,220,145,.65)!important;color:#fff}
+.sanAventHomeBtn .homeButtonTitle{font-size:clamp(9px,1vw,12px)!important;color:#fff}.sanAventHomeBtn .homeButtonDesc{font-size:clamp(7px,.75vw,9px)!important;color:#fff}
+.aventWrap{max-width:760px;margin:0 auto;padding:14px 14px 32px;color:#092b50}.aventHeader{text-align:center;padding:18px 8px 10px}.aventKicker{color:#b88936;font-size:12px;font-weight:1000;letter-spacing:2px}.aventHeader h1{font-size:clamp(23px,5vw,34px);line-height:1.15;margin:9px 0;color:#092b50}.aventHeader p{color:#526b83;font-size:14px;line-height:1.45;margin:8px auto;max-width:520px}.aventEmployee{font-size:12px;color:#0b65a8;font-weight:800;margin-top:8px}.aventProgress{text-align:center;font-weight:900;color:#b88936;margin:8px 0 14px}.aventGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.aventDoor{position:relative;min-height:82px;border:1px solid #d5b66e;border-radius:14px;background:linear-gradient(145deg,#123b6a,#071d3b);color:#fff;box-shadow:0 5px 12px #092b5022;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;font-weight:900}.aventDoor:before{content:'✦';position:absolute;top:5px;left:8px;color:#e8c879;font-size:10px}.aventDoor b{font-size:25px;color:#f5d98d}.aventDoor span{font-size:10px;letter-spacing:.5px}.aventDoor.locked{opacity:.42;filter:grayscale(.4);cursor:not-allowed}.aventDoor.opened{background:linear-gradient(145deg,#f6e8c3,#fff9eb);color:#173b60;border-color:#c49a47}.aventDoor.opened b{color:#b88936}.aventFoot{text-align:center;color:#71869a;font-size:12px;margin:18px 0}.aventModal{display:none;position:fixed;inset:0;z-index:1000005;background:rgba(2,17,36,.78);align-items:center;justify-content:center;padding:18px}.aventModal.show{display:flex}.aventModalCard{position:relative;width:min(460px,100%);max-height:88vh;overflow:auto;background:linear-gradient(155deg,#fffdf7,#f5f8fc);border:2px solid #c9a65a;border-radius:24px;padding:26px 22px 22px;text-align:center;color:#153657;box-shadow:0 22px 65px #0007}.aventClose{position:absolute;right:12px;top:12px;border:0;border-radius:50%;width:34px;height:34px;background:#e8eef4;color:#173b60;font-size:18px}.aventModalEmoji{font-size:48px}.aventModalDay{font-size:11px;font-weight:1000;letter-spacing:1.5px;color:#b88936;margin-top:8px}.aventModalCard h2{font-size:23px;margin:8px 0 12px;color:#092b50}.aventModalText{white-space:pre-wrap;line-height:1.6;font-size:15px;color:#34516c}.aventQuiz{display:grid;gap:8px;margin-top:14px}.aventQuiz button{border:1px solid #b8cce0;background:#edf4fa;border-radius:12px;padding:11px;color:#123b60;font-weight:800}.aventQuiz button.correct{background:#e2f5e8;border-color:#49a66b}.aventQuiz button.wrong{background:#fff0ef;border-color:#d96b65}.aventOk{margin-top:18px;width:100%;border:0;border-radius:13px;padding:13px;background:#0757a0;color:#fff;font-weight:900;font-size:14px}
+@media(max-width:600px){.aventWrap{padding:10px 10px 24px}.aventGrid{gap:7px}.aventDoor{min-height:70px;border-radius:11px}.aventDoor b{font-size:22px}.aventDoor span{font-size:9px}.aventModalCard{padding:24px 17px 18px}.sanAventHomeBtn{width:100%;min-height:0;aspect-ratio:.82/1;padding:7px 3px;border-radius:15px}.sanAventHomeBtn .homeButtonTitle{font-size:clamp(7px,2.1vw,10px)!important}.sanAventHomeBtn .homeButtonDesc{font-size:clamp(6px,1.7vw,8px)!important}}
 </style>
-
-<script id="sanistock-noel-decorations-script">
+<script id="sanistock-avent-2026-script">
 (function(){
-  function activerFloconsNoel(){
-    /* Flocons actifs pendant le mois de décembre uniquement. */
-    if(new Date().getMonth()!==11) return;
-    var home=document.getElementById('homePage');
-    if(!home || home.querySelector('#saniNoelSnow')) return;
-
-    /* Flocons continus, avec des vitesses et tailles variées. */
-    var layer=document.createElement('div');
-    layer.id='saniNoelSnow';
-    layer.setAttribute('aria-hidden','true');
-    for(var i=0;i<20;i++){
-      var flake=document.createElement('span');
-      flake.className='saniNoelFlake';
-      flake.textContent=(i%3===0)?'❄':(i%3===1?'❅':'❆');
-      flake.style.setProperty('--left',((i*53)%100)+'%');
-      flake.style.setProperty('--size',(i%4===0?18+(i%3)*3:10+(i%4)*2)+'px');
-      flake.style.setProperty('--opacity',(0.35+(i%6)*0.1).toFixed(2));
-      flake.style.setProperty('--duration',(7+(i%8)*1.3)+'s');
-      flake.style.setProperty('--delay',(-1*(i%12))+'s');
-      flake.style.setProperty('--drift',(((i%7)-3)*17)+'px');
-      layer.appendChild(flake);
-    }
-
-    /* Renfort de neige : flocons plus nombreux, avec plusieurs tailles. */
-    for(var f=0;f<30;f++){
-      var extra=document.createElement('span');
-      extra.className='saniNoelFlake saniNoelFlakeExtra';
-      extra.textContent=(f%3===0)?'❄':(f%3===1?'❅':'❆');
-      extra.style.setProperty('--left',(((f*29)+7)%100)+'%');
-      extra.style.setProperty('--size',(f%8===0?24+(f%3)*3:(f%4===0?17+(f%3)*2:9+(f%4)*2))+'px');
-      extra.style.setProperty('--opacity',(0.48+(f%6)*0.085).toFixed(2));
-      extra.style.setProperty('--duration',(6+(f%11)*1.1)+'s');
-      extra.style.setProperty('--delay',(-1*(f%15))+'s');
-      extra.style.setProperty('--drift',(((f%9)-4)*13)+'px');
-      layer.appendChild(extra);
-    }
-
-    /* Seuls les flocons de neige tombent à l'écran. */
-    home.appendChild(layer);
+  'use strict';
+  const ANNEE=2026;
+  const SURPRISES=[
+    {type:'quiz',emoji:'🚑',titre:'Quiz ambulance',texte:'Quel élément doit être vérifié avant chaque départ en mission ?',choix:['La disponibilité du matériel nécessaire','La couleur des chaussures','La météo de la semaine'],bonne:0,explication:'La disponibilité et l’état du matériel nécessaire font partie des vérifications essentielles.'},
+    {type:'cadeau',emoji:'🎁',titre:'Un petit cadeau pour toi',texte:'Aujourd’hui, ton cadeau est un grand merci pour ton énergie et ton implication. Tu mérites une pause bien méritée ! ☕'},
+    {type:'blague',emoji:'😂',titre:'La minute sourire',texte:'Pourquoi les ambulanciers aiment-ils les GPS ?\nParce qu’ils préfèrent suivre une voix plutôt que perdre la voie ! 😄'},
+    {type:'message',emoji:'💙',titre:'Un mot pour toi',texte:'Même les journées les plus chargées sont plus faciles avec une équipe qui se serre les coudes. Merci de faire partie de l’aventure.'},
+    {type:'quiz',emoji:'🩺',titre:'Le bon réflexe',texte:'Lors d’une prise en charge, quelle attitude est toujours importante ?',choix:['Écouter et rassurer la personne','Se précipiter sans expliquer','Ignorer ses questions'],bonne:0,explication:'L’écoute, l’information et la réassurance sont essentielles.'},
+    {type:'défi',emoji:'⭐',titre:'Défi solidarité',texte:'Aujourd’hui, prends quelques secondes pour remercier un collègue qui t’a aidé récemment. Un petit mot peut faire beaucoup !'},
+    {type:'cadeau',emoji:'🍫',titre:'Pause douceur',texte:'Surprise du jour : imagine un chocolat chaud et une douceur rien que pour toi. Profite de ce petit moment !'},
+    {type:'quiz',emoji:'🚨',titre:'Quiz sécurité',texte:'Avant de déplacer un patient, que faut-il notamment vérifier ?',choix:['La sécurité et l’installation adaptées','La playlist du véhicule','Le nombre de kilomètres du mois'],bonne:0,explication:'La sécurité du patient et de l’équipage passe avant tout.'},
+    {type:'blague',emoji:'😄',titre:'La blague du jour',texte:'Quel est le comble pour une ambulance ?\nD’avoir un coup de pompe ! 🚑'},
+    {type:'message',emoji:'🤝',titre:'Ensemble, plus forts',texte:'La solidarité ne se voit pas toujours, mais elle se ressent à chaque relève, chaque coup de main et chaque encouragement. Merci !'},
+    {type:'quiz',emoji:'🧤',titre:'Quiz matériel',texte:'Pourquoi l’hygiène des mains est-elle importante ?',choix:['Pour limiter la transmission des infections','Pour gagner du temps','Uniquement pour sentir bon'],bonne:0,explication:'L’hygiène des mains est une mesure majeure de prévention des infections.'},
+    {type:'cadeau',emoji:'🌟',titre:'Une étoile pour toi',texte:'Tu as gagné une étoile SaniStock ⭐ Merci pour ton professionnalisme et ta présence auprès des personnes que tu accompagnes.'},
+    {type:'défi',emoji:'📣',titre:'Défi bonne humeur',texte:'Aujourd’hui, partage un sourire ou un mot positif avec un collègue. La bonne humeur aussi se transmet !'},
+    {type:'quiz',emoji:'💬',titre:'Quiz communication',texte:'Face à une personne inquiète, quel comportement privilégier ?',choix:['Parler calmement et expliquer les gestes','Parler très vite','Ne pas répondre'],bonne:0,explication:'Une communication calme et claire aide à rassurer.'},
+    {type:'blague',emoji:'🎅',titre:'Le Père Noël en garde',texte:'Le Père Noël a demandé un VSL… ses rennes avaient besoin de repos ! 🦌'},
+    {type:'message',emoji:'❤️',titre:'Tu comptes',texte:'Ton travail a du sens. Chaque attention, chaque trajet et chaque geste humain peuvent faire une vraie différence.'},
+    {type:'quiz',emoji:'🧼',titre:'Quiz hygiène',texte:'Après une intervention, que faut-il faire du matériel réutilisable ?',choix:['Le traiter selon le protocole d’hygiène','Le ranger directement','Le laisser dans le véhicule sans contrôle'],bonne:0,explication:'Le nettoyage et la désinfection doivent suivre les protocoles en vigueur.'},
+    {type:'cadeau',emoji:'☕',titre:'Bon pour une pause',texte:'Voici ton bon symbolique pour une pause bien méritée. À utiliser dès que le service le permet !'},
+    {type:'défi',emoji:'👏',titre:'Défi reconnaissance',texte:'Pense à une qualité que tu apprécies chez un collègue et dis-lui aujourd’hui. La reconnaissance fait du bien.'},
+    {type:'quiz',emoji:'🚑',titre:'Quiz équipe',texte:'En équipage, quelle qualité est indispensable ?',choix:['La communication et la coordination','Faire chacun de son côté','Ne jamais demander d’aide'],bonne:0,explication:'La coordination et la communication renforcent la sécurité et la qualité de la prise en charge.'},
+    {type:'blague',emoji:'😁',titre:'Sourire obligatoire',texte:'Pourquoi le brancard ne raconte-t-il jamais de secrets ?\nParce qu’il porte toujours tout le monde !'},
+    {type:'message',emoji:'💙',titre:'Merci pour ton engagement',texte:'Les métiers du transport sanitaire demandent beaucoup. N’oublie pas que ton investissement mérite respect et reconnaissance.'},
+    {type:'cadeau',emoji:'🎄',titre:'Une surprise de Noël',texte:'Une pluie de flocons, un peu de magie et surtout beaucoup de bonnes ondes pour terminer cette journée ! ❄️'}
+  ];
+  const FINAL={type:'final',emoji:'❤️',titre:'Un immense MERCI',texte:'À toutes celles et ceux qui prennent soin des autres…\n\nEn cette veille de Noël, SaniStock souhaite prendre un instant pour vous dire MERCI.\n\nMerci pour votre engagement, votre courage, votre disponibilité et votre professionnalisme. Derrière chaque trajet, chaque intervention et chaque journée de travail, il y a des femmes et des hommes qui donnent de leur temps, de leur énergie et parfois beaucoup d’eux-mêmes pour les autres.\n\nVotre métier n’est pas toujours facile. Il demande de la patience, de la solidarité, de l’écoute et énormément d’humanité.\n\nN’oubliez jamais que votre travail compte, que votre présence fait la différence et que chaque effort mérite d’être reconnu. Continuez à avancer, à vous soutenir et à garder cette belle solidarité qui fait la force de vos équipes.\n\nJoyeux Noël à toutes et à tous ! 🎅\nPrenez soin des autres, mais prenez aussi soin de vous. ❤️\n\nL’équipe SaniStock'};
+  function identite(){
+    let nom='',code='';
+    try{nom=String(localStorage.getItem('sanistock_employee_name')||'').trim();code=String(localStorage.getItem('sanistock_employee_code')||'').trim();}catch(e){}
+    const sess=window.SaniStockCurrentEmployeeSession||{};
+    nom=nom||String(sess.salarie||sess.nom||'').trim();code=code||String(sess.code||'').trim();
+    return {nom:nom,code:code};
   }
-
-  if(document.readyState==='loading'){
-    document.addEventListener('DOMContentLoaded',activerFloconsNoel,{once:true});
-  }else{
-    activerFloconsNoel();
+  function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+  function tirage(){
+    const u=identite();if(!u.nom||!u.code)return null;
+    const key='sanistock_avent_'+ANNEE+'_'+hash((u.nom+'|'+u.code).toLowerCase());
+    let saved=null;try{saved=JSON.parse(localStorage.getItem(key)||'null');}catch(e){}
+    if(saved&&Array.isArray(saved.ordre)&&saved.ordre.length===23)return {u,key,ordre:saved.ordre};
+    let seed=hash((u.nom+'|'+u.code+'|SaniStock-Avent-'+ANNEE).toLowerCase());
+    const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+    const ordre=Array.from({length:23},(_,i)=>i);for(let i=ordre.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[ordre[i],ordre[j]]=[ordre[j],ordre[i]];}
+    try{localStorage.setItem(key,JSON.stringify({ordre:ordre}));}catch(e){}
+    return {u,key,ordre};
   }
+  function dateJour(){const n=new Date();return n.getFullYear()===ANNEE?Math.max(0,Math.min(24,n.getMonth()===11?n.getDate():n.getMonth()>11?24:0)):n.getFullYear()>ANNEE?24:0;}
+  window.ouvrirCalendrierAventSaniStock=function(){
+    const t=tirage();if(!t){alert('Connecte-toi avec ton compte salarié pour découvrir ton calendrier personnalisé.');return;}
+    const n=document.getElementById('aventEmployeeName');if(n)n.textContent='✨ Calendrier de '+t.u.nom;
+    afficherCalendrierAvent_();showPage('aventPage');
+  };
+  window.afficherCalendrierAvent_=function(){
+    const t=tirage(),grid=document.getElementById('aventGrid');if(!t||!grid)return;
+    const jour=dateJour();let html='';
+    for(let d=1;d<=24;d++){
+      const ouvert=d<=jour,emoji=d===24?'❤️':ouvert?'🎁':'🔒';
+      html+='<button type="button" class="aventDoor '+(ouvert?'':'locked')+'" '+(ouvert?'onclick="ouvrirCaseAvent('+d+')"':'disabled')+' aria-label="Case '+d+(ouvert?' disponible':' verrouillée')+'"><b>'+emoji+'</b><span>'+d+' DÉC.</span></button>';
+    }
+    grid.innerHTML=html;const p=document.getElementById('aventProgress');if(p)p.textContent=jour+' / 24 cases disponibles';
+  };
+  window.ouvrirCaseAvent=function(jour){
+    const t=tirage();if(!t||jour>dateJour()||jour<1||jour>24)return;
+    const item=jour===24?FINAL:SURPRISES[t.ordre[jour-1]];
+    document.getElementById('aventModalEmoji').textContent=item.emoji;
+    document.getElementById('aventModalDay').textContent='CASE '+jour+' • DÉCEMBRE 2026';
+    document.getElementById('aventModalTitle').textContent=item.titre;
+    document.getElementById('aventModalText').textContent=item.texte;
+    const quiz=document.getElementById('aventQuiz');quiz.innerHTML='';
+    if(item.type==='quiz'&&Array.isArray(item.choix)){
+      item.choix.forEach(function(rep,i){const b=document.createElement('button');b.type='button';b.textContent=rep;b.onclick=function(){if(quiz.dataset.done==='1')return;quiz.dataset.done='1';Array.from(quiz.children).forEach(function(x,j){if(j===item.bonne)x.classList.add('correct');else if(j===i)x.classList.add('wrong');x.disabled=true;});const e=document.createElement('div');e.style.cssText='font-size:13px;line-height:1.45;color:#34516c;padding:8px';e.textContent=(i===item.bonne?'✅ Bonne réponse ! ':'💡 Pas tout à fait. ')+item.explication;quiz.appendChild(e);};quiz.appendChild(b);});
+    }
+    document.getElementById('aventModal').classList.add('show');
+  };
+  window.fermerCaseAvent=function(){const m=document.getElementById('aventModal');if(m)m.classList.remove('show');};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')window.fermerCaseAvent();});
 })();
 </script>
-
-
-
 </body>
 </html>
 <!-- SaniStock 1.1.114 : réactions multiples sur les publications. -->
@@ -21034,245 +21045,3 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
 /* Texte descriptif du bouton Esprit d'équipe en blanc. */
 .homeButton4.team4 .homeButtonDesc{color:#fff!important;}
 </style>
-
-
-<style id="sanistock-noel-sapins-pere-noel-style">
-#saniNoelSnow .saniNoelFallingDecoration{
-  position:absolute;
-  top:-38px;
-  left:var(--left);
-  display:block;
-  font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif;
-  font-size:var(--deco-size);
-  line-height:1;
-  opacity:var(--opacity);
-  text-shadow:0 2px 4px rgba(0,0,0,.18);
-  animation:saniNoelFall var(--duration) linear var(--delay) infinite;
-  will-change:transform;
-  pointer-events:none;
-}
-#saniNoelSnow .saniNoelSanta{filter:drop-shadow(0 1px 2px rgba(0,0,0,.2))}
-@media(prefers-reduced-motion:reduce){
-  #saniNoelSnow .saniNoelFallingDecoration{animation:none;display:none}
-}
-</style>
-
-
-
-
-
-<style id="sanistock-noel-neige-sur-boutons">
-/* Neige poudreuse accumulée naturellement sur le bord supérieur des boutons */
-#homePage .homeButton4{position:relative;overflow:visible}
-#homePage .homeButton4 .saniNoelSnowCap{
-  position:absolute;z-index:25;pointer-events:none;
-  left:-2px;right:-2px;top:-7px;height:20px;
-  border-radius:50% 48% 42% 38% / 65% 70% 35% 38%;
-  background:
-    radial-gradient(ellipse at 8% 76%,#fff 0 19%,rgba(255,255,255,.96) 20% 27%,transparent 29%),
-    radial-gradient(ellipse at 24% 53%,#fff 0 22%,#f8fcff 23% 34%,transparent 36%),
-    radial-gradient(ellipse at 43% 68%,#fff 0 25%,#f7fbff 26% 36%,transparent 38%),
-    radial-gradient(ellipse at 65% 55%,#fff 0 23%,#f7fbff 24% 34%,transparent 36%),
-    radial-gradient(ellipse at 86% 72%,#fff 0 20%,#f8fcff 21% 31%,transparent 33%),
-    linear-gradient(to bottom,rgba(255,255,255,.99) 0 25%,rgba(239,248,255,.97) 43%,rgba(255,255,255,.72) 66%,transparent 82%);
-  filter:drop-shadow(0 3px 2px rgba(20,48,75,.28));
-}
-#homePage .homeButton4 .saniNoelSnowCap:before{
-  content:"";position:absolute;left:5%;right:5%;top:2px;height:7px;
-  border-radius:50%;
-  background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.92) 55%,rgba(220,237,250,.25) 100%);
-  box-shadow:0 1px 2px rgba(255,255,255,.9);
-}
-#homePage .homeButton4 .saniNoelSnowCap:after{
-  content:"";position:absolute;left:12%;right:13%;top:10px;height:3px;
-  border-radius:50%;background:rgba(255,255,255,.82);filter:blur(1px);
-}
-#saniNoelSnow .saniNoelFlakeExtra{
-  text-shadow:0 0 7px rgba(255,255,255,.98),0 0 2px rgba(150,205,255,.55);
-}
-@media(max-width:600px){
-  #homePage .homeButton4 .saniNoelSnowCap{height:17px;top:-6px}
-}
-</style>
-
-
-
-<style id="sanistock-noel-neige-boutons-realiste">
-/* Couche de neige fraîche : petits amas irréguliers, matière granuleuse et ombre portée */
-#homePage .homeButton4{
-  position:relative!important;
-  overflow:visible!important;
-}
-#homePage .homeButton4 .saniNoelSnowCap{
-  position:absolute!important;
-  z-index:25!important;
-  pointer-events:none!important;
-  left:-3px!important;
-  right:-3px!important;
-  top:-5px!important;
-  height:19px!important;
-  border:0!important;
-  border-radius:0!important;
-  background:
-    radial-gradient(ellipse 13px 7px at 7% 72%,#fff 0 72%,rgba(255,255,255,0) 100%),
-    radial-gradient(ellipse 19px 9px at 23% 57%,#fff 0 70%,rgba(255,255,255,0) 100%),
-    radial-gradient(ellipse 16px 8px at 42% 70%,#fff 0 72%,rgba(255,255,255,0) 100%),
-    radial-gradient(ellipse 21px 10px at 63% 55%,#fff 0 72%,rgba(255,255,255,0) 100%),
-    radial-gradient(ellipse 17px 8px at 84% 69%,#fff 0 72%,rgba(255,255,255,0) 100%),
-    linear-gradient(180deg,#fff 0%,#f9fcff 35%,#e9f3fb 72%,rgba(225,239,250,.1) 100%);
-  background-repeat:no-repeat;
-  filter:drop-shadow(0 2px 1px rgba(255,255,255,.8))
-         drop-shadow(0 4px 3px rgba(7,28,54,.34))!important;
-}
-/* Micro-cristaux et petits reliefs visibles dans la neige */
-#homePage .homeButton4 .saniNoelSnowCap:before{
-  content:""!important;
-  position:absolute!important;
-  inset:1px 2px 5px!important;
-  height:auto!important;
-  border-radius:45% 52% 38% 42% / 65% 72% 30% 35%!important;
-  background:
-    radial-gradient(circle at 8% 38%,rgba(255,255,255,.98) 0 1px,transparent 1.8px),
-    radial-gradient(circle at 17% 72%,rgba(190,213,231,.55) 0 .8px,transparent 1.7px),
-    radial-gradient(circle at 29% 30%,rgba(255,255,255,.95) 0 1.2px,transparent 2px),
-    radial-gradient(circle at 38% 68%,rgba(183,210,232,.55) 0 1px,transparent 1.8px),
-    radial-gradient(circle at 53% 34%,rgba(255,255,255,.95) 0 1px,transparent 1.8px),
-    radial-gradient(circle at 68% 72%,rgba(180,207,229,.5) 0 1px,transparent 1.8px),
-    radial-gradient(circle at 79% 31%,rgba(255,255,255,.98) 0 1.2px,transparent 2px),
-    radial-gradient(circle at 92% 63%,rgba(185,211,231,.55) 0 .9px,transparent 1.8px),
-    linear-gradient(180deg,rgba(255,255,255,.88),rgba(235,245,253,.28))!important;
-  box-shadow:inset 0 1px 2px rgba(255,255,255,.95)!important;
-  filter:none!important;
-}
-/* Bord irrégulier avec quelques petites retombées de neige sur la façade */
-#homePage .homeButton4 .saniNoelSnowCap:after{
-  content:""!important;
-  position:absolute!important;
-  left:4%!important;
-  right:5%!important;
-  top:11px!important;
-  height:7px!important;
-  border-radius:0 0 45% 55%!important;
-  background:
-    radial-gradient(ellipse 5px 5px at 12% 0%,#f8fcff 0 85%,transparent 100%),
-    radial-gradient(ellipse 4px 7px at 37% 0%,#fff 0 85%,transparent 100%),
-    radial-gradient(ellipse 6px 5px at 67% 0%,#f7fbff 0 85%,transparent 100%),
-    radial-gradient(ellipse 4px 6px at 88% 0%,#fff 0 85%,transparent 100%);
-  filter:drop-shadow(0 2px 1px rgba(10,35,60,.2))!important;
-}
-@media(max-width:600px){
-  #homePage .homeButton4 .saniNoelSnowCap{
-    top:-4px!important;
-    height:16px!important;
-  }
-  #homePage .homeButton4 .saniNoelSnowCap:after{top:9px!important;height:6px!important}
-}
-</style>
-
-<style id="sanistock-noel-sans-neige-boutons">
-#homePage .homeButton4 .saniNoelSnowCap{display:none!important}
-</style>
-
-
-<!-- Guirlande lumineuse de Noël sur le haut de l'écran d'accueil -->
-<style id="sanistock-guirlande-noel">
-#homePage{position:relative}
-#homePage #saniNoelGarland{
-  position:absolute;top:16px;left:0;right:0;height:54px;
-  z-index:90;pointer-events:none;overflow:visible;
-}
-#saniNoelGarland .saniGarlandWire{
-  position:absolute;left:1%;right:1%;top:0;width:98%;height:39px;
-  overflow:visible;
-}
-#saniNoelGarland .saniGarlandBulb{
-  position:absolute;top:var(--bulb-top);left:var(--bulb-left);
-  width:11px;height:16px;border-radius:48% 48% 55% 55%;
-  background:var(--bulb-color);
-  box-shadow:0 0 5px 2px var(--bulb-glow),0 0 12px 4px var(--bulb-glow);
-  transform:translateX(-50%) rotate(var(--bulb-tilt));
-  animation:saniGarlandGlow var(--bulb-speed) ease-in-out infinite alternate;
-}
-#saniNoelGarland .saniGarlandBulb:before{
-  content:"";position:absolute;top:-3px;left:3px;width:5px;height:4px;
-  border-radius:2px 2px 0 0;background:#34404a;
-}
-#saniNoelGarland .saniGarlandBulb:after{
-  content:"";position:absolute;top:2px;left:2px;width:3px;height:5px;
-  border-radius:50%;background:rgba(255,255,255,.82);filter:blur(.3px);
-}
-@keyframes saniGarlandGlow{
-  from{opacity:.68;filter:brightness(.85)}
-  to{opacity:1;filter:brightness(1.35)}
-}
-@media(max-width:600px){
-  #homePage #saniNoelGarland{top:12px;height:44px}
-  #saniNoelGarland .saniGarlandWire{height:32px}
-  #saniNoelGarland .saniGarlandBulb{width:8px;height:12px}
-  #saniNoelGarland .saniGarlandBulb:before{left:2px;width:4px;height:3px;top:-2px}
-  #saniNoelGarland .saniGarlandBulb:after{width:2px;height:4px;left:2px}
-}
-@media(prefers-reduced-motion:reduce){
-  #saniNoelGarland .saniGarlandBulb{animation:none}
-}
-</style>
-<script id="sanistock-guirlande-noel-script">
-(function(){
-  function poserGuirlande(){
-    if(new Date().getMonth()!==11)return;
-    var home=document.getElementById('homePage');
-    if(!home || home.querySelector('#saniNoelGarland'))return;
-    var garland=document.createElement('div');
-    garland.id='saniNoelGarland';
-    garland.setAttribute('aria-hidden','true');
-    var wire=document.createElementNS('http://www.w3.org/2000/svg','svg');
-    wire.setAttribute('class','saniGarlandWire');
-    wire.setAttribute('viewBox','0 0 1000 40');
-    wire.setAttribute('preserveAspectRatio','none');
-    var path=document.createElementNS('http://www.w3.org/2000/svg','path');
-    path.setAttribute('d','M0 8 Q125 40 250 8 Q375 -24 500 8 Q625 40 750 8 Q875 -24 1000 8');
-    path.setAttribute('fill','none');
-    path.setAttribute('stroke','#263b35');
-    path.setAttribute('stroke-width','3');
-    path.setAttribute('stroke-linecap','round');
-    wire.appendChild(path);
-    garland.appendChild(wire);
-    var colors=[
-      ['#ff3038','rgba(255,35,45,.85)'],
-      ['#35e56a','rgba(30,255,95,.85)'],
-      ['#399bff','rgba(45,140,255,.9)'],
-      ['#ffe34a','rgba(255,220,35,.9)']
-    ];
-    for(var i=0;i<32;i++){
-      var bulb=document.createElement('span');
-      var c=colors[i%4];
-      bulb.className='saniGarlandBulb';
-      bulb.style.setProperty('--bulb-left',(2+i*96/31)+'%');
-      var x=(2+i*96/31)/100*1000;
-      var segment=Math.floor(x/250);
-      var t=(x-segment*250)/250;
-      var controlY=(segment%2===0)?40:-24;
-      var y=8+2*(1-t)*t*(controlY-8);
-      bulb.style.setProperty('--bulb-top',y+'px');
-      bulb.style.setProperty('--bulb-color',c[0]);
-      bulb.style.setProperty('--bulb-glow',c[1]);
-      bulb.style.setProperty('--bulb-tilt',((i%3)-1)*8+'deg');
-      bulb.style.setProperty('--bulb-speed',(0.65+(i%5)*0.22)+'s');
-      bulb.style.animationDelay=(-(i%7)*0.18)+'s';
-      garland.appendChild(bulb);
-    }
-    home.appendChild(garland);
-  }
-  if(document.readyState==='loading'){
-    document.addEventListener('DOMContentLoaded',poserGuirlande,{once:true});
-  }else{poserGuirlande();}
-})();
-</script>
-
-<style id="sanistock-noel-sans-accumulation">
-#saniNoelSnow .saniNoelSnowBank,
-#saniNoelSnow .saniNoelSettled{display:none!important}
-</style>
-
-
-
