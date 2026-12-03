@@ -21368,7 +21368,54 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
   {type:'message',icon:'🕯️',title:'Une pensée pour ceux de garde',body:'À celles et ceux qui seront en service pendant les fêtes : nous vous envoyons une pensée toute particulière et vous souhaitons une garde aussi douce que possible.'},
   {type:'message',icon:'❤️',title:'Le mot de SaniStock',body:'Merci de faire vivre chaque jour les valeurs d’entraide, de respect et d’humanité. Toute l’équipe SaniStock vous souhaite un merveilleux Noël.'}
  ];
- const FINAL={type:'final',icon:'🎄',title:'24 décembre – Un immense MERCI',body:'À toutes celles et ceux qui prennent soin des autres : merci pour votre engagement, votre courage, votre disponibilité et votre professionnalisme. Derrière chaque trajet et chaque journée de travail, il y a des femmes et des hommes qui donnent de leur temps, de leur énergie et beaucoup d’humanité. Votre métier compte et votre présence fait la différence. Prenez soin des autres, mais prenez aussi soin de vous. Joyeux Noël à toutes et à tous ! ❤️ — L’équipe SaniStock'};
+ const NATHALIE_ITEMS = [
+  {type:'message',icon:'☕',title:'Une pause bien méritée',body:'Nathalie, même dans le rythme du bureau, pense à t’accorder une petite pause. Ton travail compte et mérite aussi des moments pour souffler. 💛'},
+  {type:'quiz',icon:'🗂️',title:'Quiz organisation',q:'Quand plusieurs dossiers sont à traiter, quelle méthode aide le mieux à s’organiser ?',a:['Les traiter au hasard','Les classer selon les priorités et les échéances','Attendre qu’on les réclame'],ok:1,why:'Une organisation claire des priorités aide à suivre les dossiers et à respecter les échéances.'},
+  {type:'message',icon:'❤️',title:'Le travail de l’ombre',body:'Le travail administratif est parfois discret, mais il est indispensable au bon fonctionnement de l’entreprise. Merci Nathalie pour tout ce que tu apportes au quotidien.'},
+  {type:'quiz',icon:'📞',title:'Quiz communication',q:'Lorsqu’une information manque dans un dossier, quel est le bon réflexe ?',a:['Faire comme si elle était présente','Demander ou vérifier l’information auprès de la bonne personne','Laisser le dossier de côté sans prévenir'],ok:1,why:'Vérifier une information manquante permet d’éviter les erreurs et de faire avancer le dossier correctement.'},
+  {type:'message',icon:'🎄',title:'Une pensée pour le bureau',body:'Pendant que les équipes sont sur la route, le bureau fait lui aussi avancer chaque journée. Merci pour cette présence essentielle, Nathalie !'},
+  {type:'quiz',icon:'🧾',title:'Quiz facturation',q:'Avant de finaliser un élément de facturation, quelle attitude est la plus importante ?',a:['Vérifier la cohérence des informations disponibles','Se dépêcher sans relire','Deviner les informations manquantes'],ok:0,why:'Une vérification attentive contribue à limiter les erreurs et à assurer un suivi fiable.'},
+  {type:'message',icon:'🌟',title:'Ton sérieux fait la différence',body:'La rigueur, la patience et le suivi des dossiers sont précieux. Merci Nathalie pour ton sérieux et ton implication.'},
+  {type:'quiz',icon:'🔐',title:'Quiz confidentialité',q:'Comment traiter les informations personnelles contenues dans les dossiers ?',a:['Les partager uniquement avec les personnes autorisées, selon les règles applicables','Les laisser visibles à tous','Les envoyer sur une messagerie personnelle'],ok:0,why:'Les informations personnelles doivent rester confidentielles et être accessibles uniquement aux personnes autorisées.'},
+  {type:'message',icon:'🎁',title:'Un petit merci',body:'Un dossier bien suivi, une réponse apportée, une journée organisée : toutes ces petites actions facilitent le travail de chacun. Merci Nathalie !'},
+  {type:'quiz',icon:'📋',title:'Quiz suivi des dossiers',q:'Pourquoi est-il utile de garder une trace des démarches réalisées ?',a:['Pour retrouver facilement les informations et assurer le suivi','Pour multiplier les papiers','Cela ne sert jamais'],ok:0,why:'Une trace claire facilite la continuité du suivi et permet de retrouver les informations utiles.'},
+  {type:'message',icon:'❄️',title:'Un peu de douceur',body:'Que cette période de fêtes t’apporte de la sérénité, de beaux sourires et quelques journées plus légères. Tu le mérites !'},
+  {type:'quiz',icon:'✉️',title:'Quiz transmission',q:'Pour transmettre une demande à un collègue, quel message est le plus utile ?',a:['Un message précis avec le contexte et l’action attendue','Un simple « urgent » sans explication','Une information incomplète'],ok:0,why:'Un message clair et contextualisé aide le collègue à comprendre rapidement ce qui est attendu.'},
+  {type:'message',icon:'🤝',title:'Le lien entre le terrain et le bureau',body:'Le terrain et le bureau avancent ensemble. Ton travail permet de garder le lien, de suivre les informations et de soutenir toute l’équipe. Merci Nathalie !'},
+  {type:'quiz',icon:'🖥️',title:'Quiz outils numériques',q:'Face à un problème sur un outil informatique, quel réflexe est le plus utile ?',a:['Noter le problème et transmettre les éléments utiles','Cliquer partout au hasard','Ignorer le problème'],ok:0,why:'Décrire précisément le problème facilite sa compréhension et sa résolution.'},
+  {type:'message',icon:'💐',title:'Ta contribution est précieuse',body:'Chaque rôle a son importance. Ton investissement au bureau contribue directement à la bonne organisation de l’entreprise. Un grand merci à toi !'},
+  {type:'quiz',icon:'⏰',title:'Quiz priorités',q:'Deux demandes arrivent en même temps. Que faut-il faire ?',a:['Évaluer leur urgence et leur importance avant de les traiter','Choisir systématiquement la plus récente','Ne répondre à aucune'],ok:0,why:'Évaluer les priorités permet de traiter les demandes dans un ordre adapté.'},
+  {type:'message',icon:'✨',title:'Une équipe, plusieurs métiers',body:'Chacun apporte sa pierre à l’édifice : les équipes sur la route comme les personnes au bureau. Merci de faire partie de cette équipe, Nathalie !'},
+  {type:'quiz',icon:'📝',title:'Quiz précision',q:'Avant d’envoyer un document, quelle vérification est utile ?',a:['Vérifier le destinataire et les informations essentielles','Envoyer sans regarder','Supprimer les pièces jointes nécessaires'],ok:0,why:'Une dernière vérification évite les erreurs de destinataire et les oublis importants.'},
+  {type:'message',icon:'🕯️',title:'Merci pour ta patience',body:'Le suivi administratif demande de la méthode et de la patience. Merci Nathalie pour ton aide, ta disponibilité et tout le travail accompli.'},
+  {type:'quiz',icon:'📁',title:'Quiz classement',q:'Pourquoi classer les documents de manière régulière et cohérente ?',a:['Pour les retrouver plus facilement et sécuriser le suivi','Pour compliquer les recherches','Pour éviter de les consulter'],ok:0,why:'Un classement cohérent fait gagner du temps et facilite le suivi des dossiers.'},
+  {type:'message',icon:'🎅',title:'La magie des fêtes',body:'Nous te souhaitons une belle période de fêtes, avec de la joie, du repos et de bons moments loin des dossiers et des factures. ❤️'}
+ ];
+ const FINAL_MESSAGES={
+  'guy bourdier':'Guy, merci pour ton sérieux, ta disponibilité et ton engagement au quotidien. Chaque transport compte et ta présence contribue à accompagner les personnes avec attention. Nous te souhaitons un très beau Noël, rempli de joie et de bons moments avec tes proches. 🎄❤️',
+  'aline marche':'Aline, merci pour ton énergie, ton écoute et toute l’attention que tu apportes aux personnes transportées. Ton travail participe chaque jour à la qualité de notre équipe. Passe un merveilleux Noël et profite pleinement de tes proches. 🎁❤️',
+  'anne sophie trupin':'Anne-Sophie, merci pour ton professionnalisme, ta bienveillance et ton implication. Chaque journée apporte son lot de défis, et ton engagement fait la différence. Nous te souhaitons un Noël doux, joyeux et reposant. ✨🎄',
+  'lewis hognon':'Lewis, merci pour ton investissement et l’énergie que tu consacres chaque jour à faire avancer l’équipe. Que cette période de fêtes t’apporte de beaux moments, du repos et beaucoup de bonheur. Joyeux Noël ! 🎅❤️',
+  'nolwenn le mouel':'Nolwenn, merci pour ton sérieux, ta gentillesse et l’attention que tu portes aux personnes que tu accompagnes. Nous te souhaitons un très beau Noël, plein de sourires et de moments précieux. 🎄💛',
+  'emma campous':'Emma, merci pour ton implication, ton écoute et ta bonne humeur au quotidien. Ton travail compte et contribue à l’esprit d’équipe. Passe un merveilleux Noël entourée des personnes qui te sont chères. 🎁✨',
+  'jean-luc fabri':'Jean-Luc, merci pour ton expérience, ton engagement et ton professionnalisme. Chaque trajet est important et ton implication contribue au bon fonctionnement de l’équipe. Très beau Noël à toi et à tes proches ! 🚑🎄',
+  'laurence mercier':'Laurence, merci pour ta disponibilité, ton attention et ton engagement auprès des personnes transportées. Nous te souhaitons une belle fête de Noël, avec de la joie, de la douceur et un repos bien mérité. ❤️❄️',
+  'geoffroy libereau':'Geoffroy, merci pour ton investissement et ton sérieux au quotidien. Ta contribution compte dans le travail de toute l’équipe. Nous te souhaitons un Noël chaleureux, rempli de bons moments et de sourires. 🎄⭐',
+  'emilie roy':'Emilie, merci pour ton énergie, ton professionnalisme et ta présence au sein de l’équipe. Que Noël t’apporte de la joie, de la sérénité et de beaux instants avec ceux que tu aimes. Joyeuses fêtes ! ❤️🎅',
+  'sophie nion':'Sophie, merci pour ton écoute, ta bienveillance et ton engagement chaque jour. Les petites attentions font souvent une grande différence. Nous te souhaitons un merveilleux Noël, tout en douceur. 🎁💖',
+  'thierry beaudouin':'Thierry, merci pour ton sérieux et ton engagement dans les missions du quotidien. Ton travail participe à la confiance et à la qualité de notre service. Très joyeux Noël à toi et à tes proches ! 🚑🎄',
+  'antoine cugnet':'Antoine, merci pour ton implication, ton professionnalisme et ton esprit d’équipe. Nous te souhaitons de belles fêtes, avec du repos, des rires et de précieux moments avec tes proches. ✨❤️',
+  'el hadji gbane':'El Hadji, merci pour ton engagement, ton attention et le travail accompli tout au long de l’année. Nous te souhaitons un Noël rempli de paix, de joie et de beaux moments en famille. 🎄💛',
+  'emilie reymann':'Emilie, merci pour ton sérieux, ta gentillesse et ton investissement au quotidien. Ta présence compte dans notre équipe. Passe un très beau Noël et profite de chaque instant avec tes proches. 🎅✨',
+  'mike boucher':'Mike, merci pour ton engagement, ton énergie et ton aide au quotidien. C’est grâce à l’implication de chacun que l’équipe avance. Nous te souhaitons un excellent Noël, plein de bonheur et de bons moments. 🚑❤️',
+  'alix cherriau':'Alix, merci pour ton attention, ton professionnalisme et ta contribution à l’équipe. Nous te souhaitons de très belles fêtes, pleines de douceur, de sourires et de moments qui font du bien. 🎄🌟',
+  'christelle guitton':'Christelle, merci pour ton implication, ton écoute et ta bienveillance auprès des personnes accompagnées. Nous te souhaitons un Noël lumineux, chaleureux et rempli de bonheur. ❤️🎁',
+  'laurent guette':'Monsieur Guette, en cette fin d’année, toute l’équipe tient à vous remercier pour votre engagement et pour le travail accompli à la tête de l’entreprise. Nous vous souhaitons un très joyeux Noël, de beaux moments auprès de vos proches et une nouvelle année pleine de réussite. 🎄🥂',
+  'nathalie froger':'Nathalie, merci pour tout le travail réalisé au bureau, pour le suivi des dossiers et la facturation, ainsi que pour votre rôle essentiel dans l’organisation de l’entreprise. Votre travail de l’ombre compte énormément. Nous vous souhaitons un merveilleux Noël, rempli de douceur et de beaux moments avec vos proches. ❤️🎄'
+ };
+ function employeeDisplayName(){try{return String(localStorage.getItem('sanistock_employee_name')||'').trim()}catch(e){return ''}}
+ function normalizeEmployeeName(s){return String(s||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ')}
+ function finalForEmployee(){const name=employeeDisplayName(),key=normalizeEmployeeName(name);const body=FINAL_MESSAGES[key]||('Merci pour votre engagement et votre contribution tout au long de l’année. Toute l’équipe vous souhaite un merveilleux Noël, rempli de joie, de douceur et de beaux moments avec vos proches. ❤️🎄');return {type:'final',icon:'🎄',title:'24 décembre – Un message rien que pour vous',body:(name?name+', ':'')+body}}
  const KEY='sanistock_avent_2026_v1';
  let state=null, activeDay=null, quizAnswered=false;
  function userKey(){
@@ -21395,7 +21442,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
   all[who]=state;try{localStorage.setItem(KEY,JSON.stringify(all))}catch(e){}
  }
  function today(){const d=new Date();return {month:d.getMonth(),day:d.getDate()}}
- function itemFor(day){return day===24?FINAL:ITEMS[state.order[day-1]]}
+ function itemFor(day){if(day===24)return finalForEmployee();const name=normalizeEmployeeName(employeeDisplayName());const source=name==='nathalie froger'?NATHALIE_ITEMS:ITEMS;return source[state.order[day-4]]}
  function createUI(){
   if(document.getElementById('saniAventHome'))return;
   const home=document.getElementById('homePage');if(!home)return;
@@ -21406,7 +21453,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
   if(image&&image.parentNode)image.insertAdjacentElement('afterend',banner);
   else home.insertBefore(banner,home.firstChild);
   const overlay=document.createElement('div');overlay.className='saniAventOverlay';overlay.id='saniAventOverlay';
-  overlay.innerHTML='<div class="saniAventPanel" role="dialog" aria-modal="true" aria-label="Calendrier de l’Avent"><div class="saniAventHead"><h2>🎄 Calendrier de l’Avent</h2><button class="saniAventClose" type="button" aria-label="Fermer">×</button></div><div class="saniAventIntro"><div class="saniAventCharacters">🚑🎅🏻 ❄️ 🚑🎅🏻</div><p>Chaque jour, un quiz du métier ou un message chaleureux vous attend.</p></div><div class="saniAventGrid" id="saniAventGrid"></div><div id="saniAventContent"></div><div class="saniAventFoot">Un calendrier personnel • Sans défi ni classement • Joyeux Noël ❤️</div></div>';
+  const isNathalie=normalizeEmployeeName(employeeDisplayName())==='nathalie froger';
+  overlay.innerHTML='<div class="saniAventPanel" role="dialog" aria-modal="true" aria-label="Calendrier de l’Avent"><div class="saniAventHead"><h2>🎄 Calendrier de l’Avent</h2><button class="saniAventClose" type="button" aria-label="Fermer">×</button></div><div class="saniAventIntro"><div class="saniAventCharacters">'+(isNathalie?'🎄☕🎁':'🚑🎅🏻 ❄️ 🚑🎅🏻')+'</div><p>'+(isNathalie?'Du 4 au 23 décembre : surprises, quiz et petits mots autour du bureau, de l’organisation et de la facturation. Le 24 : ton message de Noël personnalisé.':'Du 4 au 23 décembre : quiz et messages chaleureux. Le 24 : un mot personnalisé pour chacun.')+'</p></div><div class="saniAventGrid" id="saniAventGrid"></div><div id="saniAventContent"></div><div class="saniAventFoot">Les trois premières cases sont déjà ouvertes • Une surprise par jour • Joyeux Noël ❤️</div></div>';
   overlay.addEventListener('click',e=>{if(e.target===overlay)closeCalendar()});
   overlay.querySelector('.saniAventClose').addEventListener('click',closeCalendar);
   document.body.appendChild(overlay);
@@ -21422,14 +21470,14 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
  function renderGrid(){
   const t=today(),grid=document.getElementById('saniAventGrid');if(!grid)return;grid.innerHTML='';
   for(let day=1;day<=24;day++){
-   const opened=!!state.opened[day],locked=t.month!==11||day>t.day;
+   const opened=day<=3||!!state.opened[day],locked=day<=3||t.month!==11||day>t.day;
    const b=document.createElement('button');b.type='button';b.className='saniAventDoor'+(opened?' done':'')+(locked?' locked':'')+(!opened&&!locked&&day===t.day?' today':'');
-   b.innerHTML=(opened?'<span class="doneMark">✓</span>':'')+day+'<small>'+(opened?'Découverte':locked?'À venir':'Ouvrir')+'</small>';
+   b.innerHTML=(opened?'<span class="doneMark">✓</span>':'')+day+'<small>'+(day<=3?'Déjà ouverte':opened?'Découverte':locked?'À venir':'Ouvrir')+'</small>';
    b.disabled=opened||locked;b.addEventListener('click',()=>openDoor(day));grid.appendChild(b);
   }
  }
  function openDoor(day){
-  if(!state||state.opened[day])return;
+  if(!state||day<=3||state.opened[day])return;
   const t=today();if(t.month!==11||day>t.day)return;
   const item=itemFor(day);activeDay=day;quizAnswered=false;
   state.opened[day]={at:new Date().toISOString(),type:item.type};saveState();
