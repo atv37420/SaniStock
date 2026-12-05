@@ -3192,7 +3192,23 @@ document.addEventListener('DOMContentLoaded', function(){
     const s=sessionInventaire();
     if(!confirm('Confirmer la validation ? Les quantités comptées remplaceront le stock actuel.'))return;
     google.script.run.withSuccessHandler(function(result){
-      alert((result&&result.message)||'Inventaire validé.');
+      if(result&&result.pdfBase64){
+        try{
+          const binary=atob(result.pdfBase64);
+          const bytes=new Uint8Array(binary.length);
+          for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+          const blob=new Blob([bytes],{type:'application/pdf'});
+          const url=URL.createObjectURL(blob);
+          const a=document.createElement('a');
+          a.href=url;a.download=result.pdfName||'Rapport_inventaire_SaniStock.pdf';
+          document.body.appendChild(a);a.click();a.remove();
+          setTimeout(function(){URL.revokeObjectURL(url);},1500);
+        }catch(pdfError){
+          console.error('Téléchargement du rapport PDF impossible',pdfError);
+          alert('Inventaire validé, mais le téléchargement automatique du PDF a échoué.');
+        }
+      }
+      alert((result&&result.message)||'Inventaire validé. Le rapport PDF a été généré.');
       etatInventaire={actif:false,items:[]};afficherEtatInventaire();if(typeof chargerStock==='function')chargerStock();
     }).withFailureHandler(function(err){alert('Validation impossible : '+((err&&err.message)||err));}).validerInventaire(s);
   };
