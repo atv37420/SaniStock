@@ -3092,8 +3092,12 @@ document.addEventListener('DOMContentLoaded', function(){
   }
   function estLewisInventaireUI(){
     const n=nomNormaliseInventaire(sessionInventaire().salarie);
-    return n.includes('lewis') && n.includes('hognon');
+    return n === 'hognon lewis' || n === 'lewis hognon';
   }
+  // Expose le contrôle d'accès pour la navigation générale de SaniStock.
+  // Sans cette exposition, la fonction reste enfermée dans cette IIFE et
+  // la page Gestion ne peut pas déterminer que Hognon Lewis est connecté.
+  window.estLewisInventaireUI = estLewisInventaireUI;
   function basculerVerrouMouvements(actif){
     window.sanistockInventaireActif=!!actif;
     document.querySelectorAll('[data-stock-tab="entree"],[data-stock-tab="sortie"]').forEach(function(b){
