@@ -3060,10 +3060,12 @@ button.settingsAction.secondary:hover,
 .invItem input:focus{outline:2px solid #4d9ce0;border-color:#4d9ce0}
 .invEmpty{padding:18px;border:1px dashed #b9ccdc;border-radius:14px;text-align:center;color:#5a7185;background:#fff;font-size:13px}
 .invAdminNote{font-size:11px;color:#657b8e;line-height:1.4;margin:8px 0}
+.invHistoryBlock{margin:18px 0 8px;padding-top:14px;border-top:2px solid #d8e4ee}.invHistoryHead{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#174a7e;font-size:14px;margin-bottom:10px}.invHistoryHead .invBtn{flex:0 0 auto;min-width:0;padding:9px 12px;font-size:11px}.invHistoryCard{background:#fff;border:1px solid #d5e2ed;border-radius:13px;padding:12px;margin:8px 0}.invHistoryCard strong{display:block;color:#173b63;font-size:13px}.invHistoryCard small{display:block;color:#657b8e;font-size:11px;margin:5px 0 9px}.invHistoryCard .invBtn{width:100%;flex:none}
 @media(max-width:390px){.invItem{grid-template-columns:minmax(0,1fr) 84px;padding:10px}.invItem input{font-size:16px}}
 </style>
 <div id="inventaireEtat" class="invStatus">Chargement de l’état de l’inventaire…</div>
 <div id="inventaireContenu"><div class="invEmpty">Chargement…</div></div>
+<div class="invHistoryBlock"><div class="invHistoryHead"><strong>📚 Historique des inventaires</strong><button class="invBtn light" type="button" onclick="sanistockChargerHistoriqueInventaires()">Actualiser</button></div><div id="inventaireHistorique"><div class="invEmpty">Appuie sur Actualiser pour consulter les anciens inventaires.</div></div></div>
 </section>
 
 <script id="sanistock-gestion-stock-default-tab">
@@ -3118,6 +3120,7 @@ document.addEventListener('DOMContentLoaded', function(){
       content.innerHTML=estLewisInventaireUI()
         ?'<div class="invActions"><button class="invBtn primary" type="button" onclick="sanistockDemarrerInventaire()">▶ DÉMARRER UN INVENTAIRE</button></div><p class="invAdminNote">Vous êtes connecté en tant que Hognon Lewis. Vous pourrez valider ou annuler l’inventaire après les comptages.</p>'
         :'<div class="invEmpty">Aucun inventaire n’est actuellement ouvert.<br>Seul Hognon Lewis peut en démarrer un.</div>';
+      if(estLewisInventaireUI()) window.sanistockChargerHistoriqueInventaires();
       return;
     }
     const items=Array.isArray(d.items)?d.items:[];
@@ -3135,7 +3138,39 @@ document.addEventListener('DOMContentLoaded', function(){
       admin='<div class="invActions"><button class="invBtn success" type="button" onclick="sanistockValiderInventaire()">✓ VALIDER L’INVENTAIRE</button><button class="invBtn danger" type="button" onclick="sanistockAnnulerInventaire()">✕ ANNULER L’INVENTAIRE</button></div><p class="invAdminNote">La validation remplace les quantités actuelles du stock par les quantités comptées. L’annulation conserve le stock initial.</p>';
     }
     content.innerHTML='<div class="invProgress"><span>Produits comptés : '+comptes+' / '+total+'</span><span>'+progress+' %</span></div><div class="invProgressBar"><i style="width:'+progress+'%"></i></div><div class="invActions"><button class="invBtn primary" type="button" onclick="sanistockActualiserInventaire()">↻ ACTUALISER</button><button class="invBtn light" type="button" onclick="sanistockEnregistrerComptages()">💾 ENREGISTRER LES COMPTAGES</button></div><div class="invList">'+(rows||'<div class="invEmpty">Aucun produit dans cet inventaire.</div>')+'</div>'+admin;
+    if(estLewisInventaireUI()) window.sanistockChargerHistoriqueInventaires();
   }
+  window.sanistockChargerHistoriqueInventaires=function(){
+    const box=document.getElementById('inventaireHistorique');
+    if(!box || !estLewisInventaireUI()) return;
+    box.innerHTML='<div class="invEmpty">Chargement de l’historique…</div>';
+    google.script.run.withSuccessHandler(function(rows){
+      rows=Array.isArray(rows)?rows:[];
+      if(!rows.length){box.innerHTML='<div class="invEmpty">Aucun inventaire enregistré pour le moment.</div>';return;}
+      box.innerHTML=rows.map(function(x){
+        const debut=x.dateDebut?new Date(x.dateDebut).toLocaleString('fr-FR'):'Date inconnue';
+        const fin=x.dateFin?new Date(x.dateFin).toLocaleString('fr-FR'):'';
+        const status=String(x.statut||'');
+        const pdf=status==='VALIDÉ'?'<button class="invBtn primary" type="button" onclick="sanistockOuvrirPdfHistorique(\''+String(x.id).replace(/['"\\]/g,'')+'\')">📄 Voir / télécharger le PDF</button>':'';
+        return '<div class="invHistoryCard"><strong>'+escapeHtml(x.id)+' · '+escapeHtml(status)+'</strong><small>Début : '+escapeHtml(debut)+'<br>Fin : '+escapeHtml(fin||'—')+'<br>Produits : '+Number(x.totalProduits||0)+' · Terminé par : '+escapeHtml(x.terminePar||'—')+'</small>'+pdf+'</div>';
+      }).join('');
+    }).withFailureHandler(function(err){box.innerHTML='<div class="invEmpty">Impossible de charger l’historique : '+escapeHtml(err&&err.message||err)+'</div>';}).getHistoriqueInventaires(sessionInventaire());
+  };
+  window.sanistockOuvrirPdfHistorique=function(id){
+    const s=sessionInventaire();
+    google.script.run.withSuccessHandler(function(result){
+      try{
+        const binary=atob(result.pdfBase64);const bytes=new Uint8Array(binary.length);
+        for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+        const url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+        const modal=document.createElement('div');modal.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(2,18,38,.68);display:flex;align-items:center;justify-content:center;padding:18px;';
+        const filename=(result.pdfName||'Rapport_inventaire.pdf').replace(/[&<>"']/g,'');
+        modal.innerHTML='<div style="width:min(420px,100%);background:#fff;border-radius:18px;padding:22px;text-align:center;font-family:Arial"><h3 style="color:#174A7E">Rapport d’inventaire</h3><a id="hist-pdf-open" target="_blank" rel="noopener" style="display:block;background:#174A7E;color:white;padding:13px;border-radius:10px;text-decoration:none;margin:8px 0">Ouvrir le PDF</a><a id="hist-pdf-down" download="'+filename+'" style="display:block;background:#e8f1f8;color:#174A7E;padding:13px;border-radius:10px;text-decoration:none;margin:8px 0">Télécharger le PDF</a><button id="hist-pdf-close" class="invBtn light">Fermer</button></div>';
+        document.body.appendChild(modal);modal.querySelector('#hist-pdf-open').href=url;modal.querySelector('#hist-pdf-down').href=url;
+        modal.querySelector('#hist-pdf-close').onclick=function(){modal.remove();URL.revokeObjectURL(url);};
+      }catch(e){alert('Impossible d’ouvrir le PDF : '+e.message);}
+    }).withFailureHandler(function(err){alert('PDF indisponible : '+(err&&err.message||err));}).genererPdfInventaireHistorique({salarie:s.salarie,code:s.code,inventaireId:id});
+  };
   window.sanistockOuvrirInventaire=function(){
     if(!estLewisInventaireUI()){alert('Accès réservé à Hognon Lewis.');return;}
     ['stock','draps','inventaire'].forEach(function(n){
