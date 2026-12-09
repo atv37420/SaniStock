@@ -21732,7 +21732,14 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
   const t=today();if(t.month!==11||day>t.day)return;
   const item=itemFor(day);activeDay=day;quizAnswered=false;
   state.opened[day]={at:new Date().toISOString(),type:item.type};saveState();
-  renderGrid();renderItem(item,day);
+  renderGrid();renderReveal(item,day);
+ }
+ function renderReveal(item,day){
+  const box=document.getElementById('saniAventContent');if(!box)return;
+  box.innerHTML='<div class="saniAventReveal" role="status" aria-live="polite"><div class="saniAventSnow">❄️　 ✦　❄️　 ✧　❄️</div><div class="saniAventGift" aria-hidden="true"><span class="giftLid">🎀</span><span class="giftBox">🎁</span></div><div class="saniAventRevealTitle">La magie de Noël…</div><div class="saniAventRevealSub">Ouverture de la surprise du '+day+' décembre</div><div class="saniAventRevealSparkles">✨ ⭐ ✨</div></div>';
+  window.setTimeout(function(){
+   if(activeDay===day)renderItem(item,day);
+  },1050);
  }
  function renderItem(item,day){
   const box=document.getElementById('saniAventContent');if(!box)return;
@@ -21761,6 +21768,22 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
  window.addEventListener('storage',e=>{if(e.key===KEY){loadState();renderGrid()}});
 })();
 </script>
+<style id="saniAventAnimationOuverture">
+.saniAventReveal{position:relative;overflow:hidden;min-height:220px;margin:14px 0 8px;padding:24px 16px;border:1px solid #e6c46f;border-radius:18px;background:radial-gradient(circle at 50% 15%,#245b88 0,#0a2b50 52%,#04172e 100%);color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:saniRevealFade .35s ease-out both}
+.saniAventSnow{position:absolute;top:10px;left:0;right:0;color:#e9f6ff;font-size:19px;letter-spacing:3px;animation:saniSnowFloat 1.1s ease-in-out infinite alternate}
+.saniAventGift{position:relative;height:100px;width:120px;display:grid;place-items:center;margin:10px auto 8px}
+.saniAventGift .giftBox{font-size:76px;display:block;filter:drop-shadow(0 8px 8px #0007);animation:saniGiftBounce .65s ease-in-out infinite alternate}
+.saniAventGift .giftLid{position:absolute;z-index:2;top:-2px;font-size:37px;animation:saniGiftLid .8s ease-in-out infinite alternate}
+.saniAventRevealTitle{font-size:21px;font-weight:950;color:#ffe4a3;text-shadow:0 2px 7px #0008;margin-top:3px}
+.saniAventRevealSub{font-size:13px;color:#e4f1ff;margin-top:6px}
+.saniAventRevealSparkles{font-size:22px;margin-top:9px;animation:saniSparkle .7s ease-in-out infinite alternate}
+@keyframes saniRevealFade{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes saniGiftBounce{from{transform:translateY(2px) scale(.96)}to{transform:translateY(-8px) scale(1.05)}}
+@keyframes saniGiftLid{from{transform:translateY(4px) rotate(-8deg)}to{transform:translateY(-12px) rotate(9deg)}}
+@keyframes saniSnowFloat{from{transform:translateY(0);opacity:.65}to{transform:translateY(9px);opacity:1}}
+@keyframes saniSparkle{from{transform:scale(.88);opacity:.65}to{transform:scale(1.12);opacity:1}}
+@media(prefers-reduced-motion:reduce){.saniAventReveal,.saniAventSnow,.saniAventGift .giftBox,.saniAventGift .giftLid,.saniAventRevealSparkles{animation:none!important}}
+</style>
 <!-- ===== FIN CALENDRIER DE L'AVENT SANISTOCK ===== -->
 
 
