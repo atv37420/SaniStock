@@ -450,7 +450,7 @@ body{display:block}
 .progressHead{display:flex;justify-content:space-between;align-items:center;color:#042349;font-size:10px}.progressHead strong{font-size:19px}
 .progress{height:9px;background:#fff;border-radius:20px;overflow:hidden;margin:9px 0 14px}.progress span{display:block;width:0;height:100%;background:#0875c9;transition:width .25s ease}
 .task{position:relative;width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;margin:8px 0;padding:10px;border:1px solid #d8e5ed;border-radius:13px;background:#fff;color:#042349;text-align:left;cursor:pointer}
-.taskIcon{display:inline-grid;place-items:center;width:28px;height:28px;min-width:28px;margin-right:8px;border-radius:8px;background:#eef5fa;color:#042349;vertical-align:middle}.taskSvg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.taskLabel{vertical-align:middle}.task input{position:absolute;opacity:0}.task i{font-style:normal;width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:#e8f3fb;color:#042349;font-weight:900}.task b{font-size:11px;display:flex;align-items:center;min-width:0}.taskStatus{padding:7px 9px;border-radius:8px;background:#e6f7eb;color:#148c47;font-size:10px;font-weight:900}.task em{font-style:normal;background:#df2633;color:#fff;font-size:8px;padding:3px 5px;border-radius:6px}.task.done{background:#f0fbf4;border-color:#4eb879}.task.done .taskStatus{background:#15934b;color:#fff}
+.taskIcon{display:inline-grid;place-items:center;width:28px;height:28px;min-width:28px;margin-right:8px;border-radius:8px;background:#eef5fa;color:#042349;vertical-align:middle}.taskSvg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.taskLabel{vertical-align:middle}.task input{position:absolute;opacity:0}.task i{font-style:normal;width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:#e8f3fb;color:#042349;font-weight:900}.task b{font-size:11px;display:flex;align-items:center;min-width:0}.taskStatus{padding:7px 9px;border-radius:8px;background:#FCE4E4;color:#C62828;font-size:10px;font-weight:900;white-space:nowrap}.task.done .taskStatus{background:#15934b;color:#fff}.task em{font-style:normal;background:#df2633;color:#fff;font-size:8px;padding:3px 5px;border-radius:6px}.task.done{background:#f0fbf4;border-color:#4eb879}.task.done .taskStatus{background:#15934b;color:#fff}
 .allBtn,.validBtn,.histBtn{width:100%;border:0;border-radius:13px;cursor:pointer;font-weight:900}.allBtn{margin-top:13px;padding:12px;background:#e4f1fb;color:#042349;text-align:left}.allBtn small{display:block;margin:4px 0 0 22px;color:#527a9a}.validBtn{margin-top:11px;padding:14px;background:#15934b;color:#fff}.histBtn{margin-top:9px;padding:13px;background:#075ba9;color:#fff;font-size:11px}
 .success{display:none;margin-top:12px;padding:12px;border-radius:12px;background:#e5f8eb;color:#08753b;text-align:center;font-weight:900}.success.show{display:block}
 .historyBox{display:none;position:fixed;z-index:100;left:50%;top:50%;transform:translate(-50%,-50%);width:min(90%,470px);max-height:70vh;overflow:auto;background:#fff;border-radius:18px;padding:18px;box-shadow:0 20px 55px #00305b70}.historyBox.show{display:block}.closeHist{float:right;border:0;border-radius:50%;width:30px;height:30px;background:#075ba9;color:#fff}
@@ -4285,7 +4285,7 @@ function adapterChecklistVehicule(){
  const list=currentChecklist();
  wrap.innerHTML=list.map(function(t,i){
    const label=(t.id==='fuel' && isElectricVehicle($('vehicle').value))?electricFuelLabel():t.label;
-   return '<button class="task" onclick="toggleTask(\''+t.id+'\',this)"><b>'+label+'</b><span class="taskStatus">✓ Fait</span><input id="'+t.id+'" type="checkbox"></button>';
+   return '<button class="task" onclick="toggleTask(\''+t.id+'\',this)"><b>'+label+'</b><span class="taskStatus">Non fait</span><input id="'+t.id+'" type="checkbox"></button>';
  }).join('');
  const help=$('allBtnHelp');
  if(help) help.textContent=isAmbulanceVehicle($('vehicle').value)?'Valide automatiquement les 8 étapes Ambulance':'Valide automatiquement les étapes principales';
@@ -4304,7 +4304,12 @@ function updateDis(){
  const p=principales.length?Math.round(done/principales.length*100):0;
  $('pct').textContent=p+'%';
  $('fill').style.width=p+'%';
- document.querySelectorAll('#disinfectionTasks .task').forEach(row=>row.classList.toggle('done',row.querySelector('input').checked));
+ document.querySelectorAll('#disinfectionTasks .task').forEach(row=>{
+   const checked=!!row.querySelector('input').checked;
+   row.classList.toggle('done',checked);
+   const status=row.querySelector('.taskStatus');
+   if(status) status.textContent=checked?'Fait':'Non fait';
+ });
 }
 function toggleTask(id,row){const el=$(id);if(el){el.checked=!el.checked;updateDis()}}
 function checkAll(){currentChecklist().filter(t=>!estExcluDuPourcentage(t)).forEach(t=>{const el=$(t.id);if(el)el.checked=true});updateDis()}
