@@ -450,7 +450,7 @@ body{display:block}
 .progressHead{display:flex;justify-content:space-between;align-items:center;color:#042349;font-size:10px}.progressHead strong{font-size:19px}
 .progress{height:9px;background:#fff;border-radius:20px;overflow:hidden;margin:9px 0 14px}.progress span{display:block;width:0;height:100%;background:#0875c9;transition:width .25s ease}
 .task{position:relative;width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;margin:8px 0;padding:10px;border:1px solid #d8e5ed;border-radius:13px;background:#fff;color:#042349;text-align:left;cursor:pointer}
-.taskIcon{display:inline-grid;place-items:center;width:28px;height:28px;min-width:28px;margin-right:8px;border-radius:8px;background:#eef5fa;color:#042349;vertical-align:middle}.taskSvg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.taskLabel{vertical-align:middle}.task input{position:absolute;opacity:0}.task i{font-style:normal;width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:#e8f3fb;color:#042349;font-weight:900}.task b{font-size:11px;display:flex;align-items:center;min-width:0}.taskStatus{padding:7px 9px;border-radius:8px;background:#e6f7eb;color:#148c47;font-size:10px;font-weight:900}.task em{font-style:normal;background:#df2633;color:#fff;font-size:8px;padding:3px 5px;border-radius:6px}.task.done{background:#f0fbf4;border-color:#4eb879}.task.done .taskStatus{background:#15934b;color:#fff}
+.taskIcon{display:inline-grid;place-items:center;width:28px;height:28px;min-width:28px;margin-right:8px;border-radius:8px;background:#eef5fa;color:#042349;vertical-align:middle}.taskSvg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.taskLabel{vertical-align:middle}.task input{position:absolute;opacity:0}.task i{font-style:normal;width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:#e8f3fb;color:#042349;font-weight:900}.task b{font-size:11px;display:flex;align-items:center;min-width:0}.taskStatus{padding:7px 9px;border-radius:8px;background:#FCE4E4;color:#C62828;font-size:10px;font-weight:900;white-space:nowrap}.task.done .taskStatus{background:#15934b;color:#fff}.task em{font-style:normal;background:#df2633;color:#fff;font-size:8px;padding:3px 5px;border-radius:6px}.task.done{background:#f0fbf4;border-color:#4eb879}.task.done .taskStatus{background:#15934b;color:#fff}
 .allBtn,.validBtn,.histBtn{width:100%;border:0;border-radius:13px;cursor:pointer;font-weight:900}.allBtn{margin-top:13px;padding:12px;background:#e4f1fb;color:#042349;text-align:left}.allBtn small{display:block;margin:4px 0 0 22px;color:#527a9a}.validBtn{margin-top:11px;padding:14px;background:#15934b;color:#fff}.histBtn{margin-top:9px;padding:13px;background:#075ba9;color:#fff;font-size:11px}
 .success{display:none;margin-top:12px;padding:12px;border-radius:12px;background:#e5f8eb;color:#08753b;text-align:center;font-weight:900}.success.show{display:block}
 .historyBox{display:none;position:fixed;z-index:100;left:50%;top:50%;transform:translate(-50%,-50%);width:min(90%,470px);max-height:70vh;overflow:auto;background:#fff;border-radius:18px;padding:18px;box-shadow:0 20px 55px #00305b70}.historyBox.show{display:block}.closeHist{float:right;border:0;border-radius:50%;width:30px;height:30px;background:#075ba9;color:#fff}
@@ -2579,6 +2579,34 @@ button.settingsAction.secondary:hover,
   background-image: none !important;
 }
 </style>
+<style id="sanistock-suppression-bandes-bleu-turquoise-final">
+/* Retire uniquement les bandes diagonales turquoise en bas des boutons d'accueil.
+   Les boutons, textes, flocons, fonds et autres éléments restent inchangés. */
+#homePage .homeButtons4 > .homeButton4::before{
+  content:none !important;
+  display:none !important;
+  background:none !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
+</style>
+<style id="saniAventAnimationOuverture">
+.saniAventReveal{position:relative;overflow:hidden;min-height:220px;margin:14px 0 8px;padding:24px 16px;border:1px solid #e6c46f;border-radius:18px;background:radial-gradient(circle at 50% 15%,#245b88 0,#0a2b50 52%,#04172e 100%);color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:saniRevealFade .35s ease-out both}
+.saniAventSnow{position:absolute;top:10px;left:0;right:0;color:#e9f6ff;font-size:19px;letter-spacing:3px;animation:saniSnowFloat 1.1s ease-in-out infinite alternate}
+.saniAventGift{position:relative;height:100px;width:120px;display:grid;place-items:center;margin:10px auto 8px}
+.saniAventGift .giftBox{font-size:76px;display:block;filter:drop-shadow(0 8px 8px #0007);animation:saniGiftBounce .65s ease-in-out infinite alternate}
+.saniAventGift .giftLid{position:absolute;z-index:2;top:-2px;font-size:37px;animation:saniGiftLid .8s ease-in-out infinite alternate}
+.saniAventRevealTitle{font-size:21px;font-weight:950;color:#ffe4a3;text-shadow:0 2px 7px #0008;margin-top:3px}
+.saniAventRevealSub{font-size:13px;color:#e4f1ff;margin-top:6px}
+.saniAventRevealSparkles{font-size:22px;margin-top:9px;animation:saniSparkle .7s ease-in-out infinite alternate}
+@keyframes saniRevealFade{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes saniGiftBounce{from{transform:translateY(2px) scale(.96)}to{transform:translateY(-8px) scale(1.05)}}
+@keyframes saniGiftLid{from{transform:translateY(4px) rotate(-8deg)}to{transform:translateY(-12px) rotate(9deg)}}
+@keyframes saniSnowFloat{from{transform:translateY(0);opacity:.65}to{transform:translateY(9px);opacity:1}}
+@keyframes saniSparkle{from{transform:scale(.88);opacity:.65}to{transform:scale(1.12);opacity:1}}
+@media(prefers-reduced-motion:reduce){.saniAventReveal,.saniAventSnow,.saniAventGift .giftBox,.saniAventGift .giftLid,.saniAventRevealSparkles{animation:none!important}}
+</style>
+
 </head>
 <body>
 <div aria-live="polite" id="employeeLoginOverlay">
@@ -4274,7 +4302,7 @@ function adapterChecklistVehicule(){
  const list=currentChecklist();
  wrap.innerHTML=list.map(function(t,i){
    const label=(t.id==='fuel' && isElectricVehicle($('vehicle').value))?electricFuelLabel():t.label;
-   return '<button class="task" onclick="toggleTask(\''+t.id+'\',this)"><b>'+label+'</b><span class="taskStatus">✓ Fait</span><input id="'+t.id+'" type="checkbox"></button>';
+   return '<button class="task" onclick="toggleTask(\''+t.id+'\',this)"><b>'+label+'</b><span class="taskStatus">Non fait</span><input id="'+t.id+'" type="checkbox"></button>';
  }).join('');
  const help=$('allBtnHelp');
  if(help) help.textContent=isAmbulanceVehicle($('vehicle').value)?'Valide automatiquement les 8 étapes Ambulance':'Valide automatiquement les étapes principales';
@@ -4293,7 +4321,12 @@ function updateDis(){
  const p=principales.length?Math.round(done/principales.length*100):0;
  $('pct').textContent=p+'%';
  $('fill').style.width=p+'%';
- document.querySelectorAll('#disinfectionTasks .task').forEach(row=>row.classList.toggle('done',row.querySelector('input').checked));
+ document.querySelectorAll('#disinfectionTasks .task').forEach(row=>{
+   const checked=!!row.querySelector('input').checked;
+   row.classList.toggle('done',checked);
+   const status=row.querySelector('.taskStatus');
+   if(status) status.textContent=checked?'Fait':'Non fait';
+ });
 }
 function toggleTask(id,row){const el=$(id);if(el){el.checked=!el.checked;updateDis()}}
 function checkAll(){currentChecklist().filter(t=>!estExcluDuPourcentage(t)).forEach(t=>{const el=$(t.id);if(el)el.checked=true});updateDis()}
@@ -21656,7 +21689,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
   'sophie nion':'Sophie, merci pour ton écoute, ta bienveillance et ton engagement chaque jour. Les petites attentions font souvent une grande différence. Nous te souhaitons un merveilleux Noël, tout en douceur. 🎁💖',
   'thierry beaudouin':'Thierry, merci pour ton sérieux et ton engagement dans les missions du quotidien. Ton travail participe à la confiance et à la qualité de notre service. Très joyeux Noël à toi et à tes proches ! 🚑🎄',
   'antoine cugnet':'Antoine, merci pour ton implication, ton professionnalisme et ton esprit d’équipe. Nous te souhaitons de belles fêtes, avec du repos, des rires et de précieux moments avec tes proches. ✨❤️',
-  'el hadji gbane':'El Hadji, toute l’équipe tient à te remercier pour ton engagement, ton sérieux et le travail accompli tout au long de l’année. Ta présence et ta contribution sont précieuses pour notre équipe. Nous te souhaitons de profiter pleinement de cette période, de passer de bons moments avec tes proches et de commencer la nouvelle année avec beaucoup de bonheur et de réussite. ⭐',
+  'el hadji gbane':'El Hadji, merci pour ton engagement, ton attention et le travail accompli tout au long de l’année. Nous te souhaitons un Noël rempli de paix, de joie et de beaux moments en famille. 🎄💛',
   'emilie reymann':'Emilie, merci pour ton sérieux, ta gentillesse et ton investissement au quotidien. Ta présence compte dans notre équipe. Passe un très beau Noël et profite de chaque instant avec tes proches. 🎅✨',
   'mike boucher':'Mike, merci pour ton engagement, ton énergie et ton aide au quotidien. C’est grâce à l’implication de chacun que l’équipe avance. Nous te souhaitons un excellent Noël, plein de bonheur et de bons moments. 🚑❤️',
   'alix cherriau':'Alix, merci pour ton attention, ton professionnalisme et ta contribution à l’équipe. Nous te souhaitons de très belles fêtes, pleines de douceur, de sourires et de moments qui font du bien. 🎄🌟',
@@ -21737,9 +21770,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
  function renderReveal(item,day){
   const box=document.getElementById('saniAventContent');if(!box)return;
   box.innerHTML='<div class="saniAventReveal" role="status" aria-live="polite"><div class="saniAventSnow">❄️　 ✦　❄️　 ✧　❄️</div><div class="saniAventGift" aria-hidden="true"><span class="giftLid">🎀</span><span class="giftBox">🎁</span></div><div class="saniAventRevealTitle">La magie de Noël…</div><div class="saniAventRevealSub">Ouverture de la surprise du '+day+' décembre</div><div class="saniAventRevealSparkles">✨ ⭐ ✨</div></div>';
-  window.setTimeout(function(){
-   if(activeDay===day)renderItem(item,day);
-  },1050);
+  window.setTimeout(function(){if(activeDay===day)renderItem(item,day)},1050);
  }
  function renderItem(item,day){
   const box=document.getElementById('saniAventContent');if(!box)return;
@@ -21768,22 +21799,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
  window.addEventListener('storage',e=>{if(e.key===KEY){loadState();renderGrid()}});
 })();
 </script>
-<style id="saniAventAnimationOuverture">
-.saniAventReveal{position:relative;overflow:hidden;min-height:220px;margin:14px 0 8px;padding:24px 16px;border:1px solid #e6c46f;border-radius:18px;background:radial-gradient(circle at 50% 15%,#245b88 0,#0a2b50 52%,#04172e 100%);color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:saniRevealFade .35s ease-out both}
-.saniAventSnow{position:absolute;top:10px;left:0;right:0;color:#e9f6ff;font-size:19px;letter-spacing:3px;animation:saniSnowFloat 1.1s ease-in-out infinite alternate}
-.saniAventGift{position:relative;height:100px;width:120px;display:grid;place-items:center;margin:10px auto 8px}
-.saniAventGift .giftBox{font-size:76px;display:block;filter:drop-shadow(0 8px 8px #0007);animation:saniGiftBounce .65s ease-in-out infinite alternate}
-.saniAventGift .giftLid{position:absolute;z-index:2;top:-2px;font-size:37px;animation:saniGiftLid .8s ease-in-out infinite alternate}
-.saniAventRevealTitle{font-size:21px;font-weight:950;color:#ffe4a3;text-shadow:0 2px 7px #0008;margin-top:3px}
-.saniAventRevealSub{font-size:13px;color:#e4f1ff;margin-top:6px}
-.saniAventRevealSparkles{font-size:22px;margin-top:9px;animation:saniSparkle .7s ease-in-out infinite alternate}
-@keyframes saniRevealFade{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes saniGiftBounce{from{transform:translateY(2px) scale(.96)}to{transform:translateY(-8px) scale(1.05)}}
-@keyframes saniGiftLid{from{transform:translateY(4px) rotate(-8deg)}to{transform:translateY(-12px) rotate(9deg)}}
-@keyframes saniSnowFloat{from{transform:translateY(0);opacity:.65}to{transform:translateY(9px);opacity:1}}
-@keyframes saniSparkle{from{transform:scale(.88);opacity:.65}to{transform:scale(1.12);opacity:1}}
-@media(prefers-reduced-motion:reduce){.saniAventReveal,.saniAventSnow,.saniAventGift .giftBox,.saniAventGift .giftLid,.saniAventRevealSparkles{animation:none!important}}
-</style>
 <!-- ===== FIN CALENDRIER DE L'AVENT SANISTOCK ===== -->
 
 
