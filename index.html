@@ -2579,6 +2579,17 @@ button.settingsAction.secondary:hover,
   background-image: none !important;
 }
 </style>
+<style id="sanistock-suppression-bandes-bleu-turquoise-final">
+/* Retire uniquement les bandes diagonales turquoise en bas des boutons d'accueil.
+   Les boutons, textes, flocons, fonds et autres éléments restent inchangés. */
+#homePage .homeButtons4 > .homeButton4::before{
+  content:none !important;
+  display:none !important;
+  background:none !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
+</style>
 </head>
 <body>
 <div aria-live="polite" id="employeeLoginOverlay">
