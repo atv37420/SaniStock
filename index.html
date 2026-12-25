@@ -20964,92 +20964,9 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
 })();
 </script>
 
-<style id="sanistock-noel-decorations">
-/* Chute de neige légère sur l'écran d'accueil */
-#saniNoelSnow {
-  position:fixed;
-  inset:0;
-  z-index:45;
-  overflow:hidden;
-  pointer-events:none;
-}
-#saniNoelSnow .saniNoelFlake {
-  position:absolute;
-  top:-25px;
-  left:var(--left);
-  color:#fff;
-  opacity:var(--opacity);
-  font-family:Arial,sans-serif;
-  font-size:var(--size);
-  line-height:1;
-  text-shadow:0 0 5px rgba(255,255,255,.85);
-  animation:saniNoelFall var(--duration) linear var(--delay) infinite;
-  will-change:transform;
-}
-@keyframes saniNoelFall {
-  0% {transform:translate3d(0,-25px,0) rotate(0deg)}
-  100% {transform:translate3d(var(--drift),calc(100vh + 55px),0) rotate(360deg)}
-}
 
-/* Les flocons traversent l'écran sans former de tas en bas. */
-#saniNoelSnow .saniNoelFlake.saniNoelFalling{
-  animation-iteration-count:1;
-}
-@media(prefers-reduced-motion:reduce) {
-  #saniNoelSnow .saniNoelFlake {animation:none;display:none}
-}
-</style>
 
-<script id="sanistock-noel-decorations-script">
-(function(){
-  function activerFloconsNoel(){
-    /* Flocons actifs pendant le mois de décembre uniquement. */
-    if(new Date().getMonth()!==11) return;
-    var home=document.getElementById('homePage');
-    if(!home || home.querySelector('#saniNoelSnow')) return;
 
-    /* Flocons continus, avec des vitesses et tailles variées. */
-    var layer=document.createElement('div');
-    layer.id='saniNoelSnow';
-    layer.setAttribute('aria-hidden','true');
-    for(var i=0;i<20;i++){
-      var flake=document.createElement('span');
-      flake.className='saniNoelFlake';
-      flake.textContent=(i%3===0)?'❄':(i%3===1?'❅':'❆');
-      flake.style.setProperty('--left',((i*53)%100)+'%');
-      flake.style.setProperty('--size',(i%4===0?18+(i%3)*3:10+(i%4)*2)+'px');
-      flake.style.setProperty('--opacity',(0.35+(i%6)*0.1).toFixed(2));
-      flake.style.setProperty('--duration',(7+(i%8)*1.3)+'s');
-      flake.style.setProperty('--delay',(-1*(i%12))+'s');
-      flake.style.setProperty('--drift',(((i%7)-3)*17)+'px');
-      layer.appendChild(flake);
-    }
-
-    /* Renfort de neige : flocons plus nombreux, avec plusieurs tailles. */
-    for(var f=0;f<30;f++){
-      var extra=document.createElement('span');
-      extra.className='saniNoelFlake saniNoelFlakeExtra';
-      extra.textContent=(f%3===0)?'❄':(f%3===1?'❅':'❆');
-      extra.style.setProperty('--left',(((f*29)+7)%100)+'%');
-      extra.style.setProperty('--size',(f%8===0?24+(f%3)*3:(f%4===0?17+(f%3)*2:9+(f%4)*2))+'px');
-      extra.style.setProperty('--opacity',(0.48+(f%6)*0.085).toFixed(2));
-      extra.style.setProperty('--duration',(6+(f%11)*1.1)+'s');
-      extra.style.setProperty('--delay',(-1*(f%15))+'s');
-      extra.style.setProperty('--drift',(((f%9)-4)*13)+'px');
-      layer.appendChild(extra);
-    }
-
-    /* Seuls les flocons de neige tombent à l'écran. */
-    home.appendChild(layer);
-  }
-
-  if(document.readyState==='loading'){
-    document.addEventListener('DOMContentLoaded',activerFloconsNoel,{once:true});
-  }else{
-    activerFloconsNoel();
-  }
-})();
-</script>
 
 
 
@@ -21320,243 +21237,26 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
 </style>
 
 
-<style id="sanistock-noel-sapins-pere-noel-style">
-#saniNoelSnow .saniNoelFallingDecoration{
-  position:absolute;
-  top:-38px;
-  left:var(--left);
-  display:block;
-  font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif;
-  font-size:var(--deco-size);
-  line-height:1;
-  opacity:var(--opacity);
-  text-shadow:0 2px 4px rgba(0,0,0,.18);
-  animation:saniNoelFall var(--duration) linear var(--delay) infinite;
-  will-change:transform;
-  pointer-events:none;
-}
-#saniNoelSnow .saniNoelSanta{filter:drop-shadow(0 1px 2px rgba(0,0,0,.2))}
-@media(prefers-reduced-motion:reduce){
-  #saniNoelSnow .saniNoelFallingDecoration{animation:none;display:none}
-}
-</style>
 
 
 
 
 
-<style id="sanistock-noel-neige-sur-boutons">
-/* Neige poudreuse accumulée naturellement sur le bord supérieur des boutons */
-#homePage .homeButton4{position:relative;overflow:visible}
-#homePage .homeButton4 .saniNoelSnowCap{
-  position:absolute;z-index:25;pointer-events:none;
-  left:-2px;right:-2px;top:-7px;height:20px;
-  border-radius:50% 48% 42% 38% / 65% 70% 35% 38%;
-  background:
-    radial-gradient(ellipse at 8% 76%,#fff 0 19%,rgba(255,255,255,.96) 20% 27%,transparent 29%),
-    radial-gradient(ellipse at 24% 53%,#fff 0 22%,#f8fcff 23% 34%,transparent 36%),
-    radial-gradient(ellipse at 43% 68%,#fff 0 25%,#f7fbff 26% 36%,transparent 38%),
-    radial-gradient(ellipse at 65% 55%,#fff 0 23%,#f7fbff 24% 34%,transparent 36%),
-    radial-gradient(ellipse at 86% 72%,#fff 0 20%,#f8fcff 21% 31%,transparent 33%),
-    linear-gradient(to bottom,rgba(255,255,255,.99) 0 25%,rgba(239,248,255,.97) 43%,rgba(255,255,255,.72) 66%,transparent 82%);
-  filter:drop-shadow(0 3px 2px rgba(20,48,75,.28));
-}
-#homePage .homeButton4 .saniNoelSnowCap:before{
-  content:"";position:absolute;left:5%;right:5%;top:2px;height:7px;
-  border-radius:50%;
-  background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.92) 55%,rgba(220,237,250,.25) 100%);
-  box-shadow:0 1px 2px rgba(255,255,255,.9);
-}
-#homePage .homeButton4 .saniNoelSnowCap:after{
-  content:"";position:absolute;left:12%;right:13%;top:10px;height:3px;
-  border-radius:50%;background:rgba(255,255,255,.82);filter:blur(1px);
-}
-#saniNoelSnow .saniNoelFlakeExtra{
-  text-shadow:0 0 7px rgba(255,255,255,.98),0 0 2px rgba(150,205,255,.55);
-}
-@media(max-width:600px){
-  #homePage .homeButton4 .saniNoelSnowCap{height:17px;top:-6px}
-}
-</style>
 
 
 
-<style id="sanistock-noel-neige-boutons-realiste">
-/* Couche de neige fraîche : petits amas irréguliers, matière granuleuse et ombre portée */
-#homePage .homeButton4{
-  position:relative!important;
-  overflow:visible!important;
-}
-#homePage .homeButton4 .saniNoelSnowCap{
-  position:absolute!important;
-  z-index:25!important;
-  pointer-events:none!important;
-  left:-3px!important;
-  right:-3px!important;
-  top:-5px!important;
-  height:19px!important;
-  border:0!important;
-  border-radius:0!important;
-  background:
-    radial-gradient(ellipse 13px 7px at 7% 72%,#fff 0 72%,rgba(255,255,255,0) 100%),
-    radial-gradient(ellipse 19px 9px at 23% 57%,#fff 0 70%,rgba(255,255,255,0) 100%),
-    radial-gradient(ellipse 16px 8px at 42% 70%,#fff 0 72%,rgba(255,255,255,0) 100%),
-    radial-gradient(ellipse 21px 10px at 63% 55%,#fff 0 72%,rgba(255,255,255,0) 100%),
-    radial-gradient(ellipse 17px 8px at 84% 69%,#fff 0 72%,rgba(255,255,255,0) 100%),
-    linear-gradient(180deg,#fff 0%,#f9fcff 35%,#e9f3fb 72%,rgba(225,239,250,.1) 100%);
-  background-repeat:no-repeat;
-  filter:drop-shadow(0 2px 1px rgba(255,255,255,.8))
-         drop-shadow(0 4px 3px rgba(7,28,54,.34))!important;
-}
-/* Micro-cristaux et petits reliefs visibles dans la neige */
-#homePage .homeButton4 .saniNoelSnowCap:before{
-  content:""!important;
-  position:absolute!important;
-  inset:1px 2px 5px!important;
-  height:auto!important;
-  border-radius:45% 52% 38% 42% / 65% 72% 30% 35%!important;
-  background:
-    radial-gradient(circle at 8% 38%,rgba(255,255,255,.98) 0 1px,transparent 1.8px),
-    radial-gradient(circle at 17% 72%,rgba(190,213,231,.55) 0 .8px,transparent 1.7px),
-    radial-gradient(circle at 29% 30%,rgba(255,255,255,.95) 0 1.2px,transparent 2px),
-    radial-gradient(circle at 38% 68%,rgba(183,210,232,.55) 0 1px,transparent 1.8px),
-    radial-gradient(circle at 53% 34%,rgba(255,255,255,.95) 0 1px,transparent 1.8px),
-    radial-gradient(circle at 68% 72%,rgba(180,207,229,.5) 0 1px,transparent 1.8px),
-    radial-gradient(circle at 79% 31%,rgba(255,255,255,.98) 0 1.2px,transparent 2px),
-    radial-gradient(circle at 92% 63%,rgba(185,211,231,.55) 0 .9px,transparent 1.8px),
-    linear-gradient(180deg,rgba(255,255,255,.88),rgba(235,245,253,.28))!important;
-  box-shadow:inset 0 1px 2px rgba(255,255,255,.95)!important;
-  filter:none!important;
-}
-/* Bord irrégulier avec quelques petites retombées de neige sur la façade */
-#homePage .homeButton4 .saniNoelSnowCap:after{
-  content:""!important;
-  position:absolute!important;
-  left:4%!important;
-  right:5%!important;
-  top:11px!important;
-  height:7px!important;
-  border-radius:0 0 45% 55%!important;
-  background:
-    radial-gradient(ellipse 5px 5px at 12% 0%,#f8fcff 0 85%,transparent 100%),
-    radial-gradient(ellipse 4px 7px at 37% 0%,#fff 0 85%,transparent 100%),
-    radial-gradient(ellipse 6px 5px at 67% 0%,#f7fbff 0 85%,transparent 100%),
-    radial-gradient(ellipse 4px 6px at 88% 0%,#fff 0 85%,transparent 100%);
-  filter:drop-shadow(0 2px 1px rgba(10,35,60,.2))!important;
-}
-@media(max-width:600px){
-  #homePage .homeButton4 .saniNoelSnowCap{
-    top:-4px!important;
-    height:16px!important;
-  }
-  #homePage .homeButton4 .saniNoelSnowCap:after{top:9px!important;height:6px!important}
-}
-</style>
-
-<style id="sanistock-noel-sans-neige-boutons">
-#homePage .homeButton4 .saniNoelSnowCap{display:none!important}
-</style>
 
 
-<!-- Guirlande lumineuse de Noël sur le haut de l'écran d'accueil -->
-<style id="sanistock-guirlande-noel">
-#homePage{position:relative}
-#homePage #saniNoelGarland{
-  position:absolute;top:16px;left:0;right:0;height:54px;
-  z-index:90;pointer-events:none;overflow:visible;
-}
-#saniNoelGarland .saniGarlandWire{
-  position:absolute;left:1%;right:1%;top:0;width:98%;height:39px;
-  overflow:visible;
-}
-#saniNoelGarland .saniGarlandBulb{
-  position:absolute;top:var(--bulb-top);left:var(--bulb-left);
-  width:11px;height:16px;border-radius:48% 48% 55% 55%;
-  background:var(--bulb-color);
-  box-shadow:0 0 5px 2px var(--bulb-glow),0 0 12px 4px var(--bulb-glow);
-  transform:translateX(-50%) rotate(var(--bulb-tilt));
-  animation:saniGarlandGlow var(--bulb-speed) ease-in-out infinite alternate;
-}
-#saniNoelGarland .saniGarlandBulb:before{
-  content:"";position:absolute;top:-3px;left:3px;width:5px;height:4px;
-  border-radius:2px 2px 0 0;background:#34404a;
-}
-#saniNoelGarland .saniGarlandBulb:after{
-  content:"";position:absolute;top:2px;left:2px;width:3px;height:5px;
-  border-radius:50%;background:rgba(255,255,255,.82);filter:blur(.3px);
-}
-@keyframes saniGarlandGlow{
-  from{opacity:.68;filter:brightness(.85)}
-  to{opacity:1;filter:brightness(1.35)}
-}
-@media(max-width:600px){
-  #homePage #saniNoelGarland{top:12px;height:44px}
-  #saniNoelGarland .saniGarlandWire{height:32px}
-  #saniNoelGarland .saniGarlandBulb{width:8px;height:12px}
-  #saniNoelGarland .saniGarlandBulb:before{left:2px;width:4px;height:3px;top:-2px}
-  #saniNoelGarland .saniGarlandBulb:after{width:2px;height:4px;left:2px}
-}
-@media(prefers-reduced-motion:reduce){
-  #saniNoelGarland .saniGarlandBulb{animation:none}
-}
-</style>
-<script id="sanistock-guirlande-noel-script">
-(function(){
-  function poserGuirlande(){
-    if(new Date().getMonth()!==11)return;
-    var home=document.getElementById('homePage');
-    if(!home || home.querySelector('#saniNoelGarland'))return;
-    var garland=document.createElement('div');
-    garland.id='saniNoelGarland';
-    garland.setAttribute('aria-hidden','true');
-    var wire=document.createElementNS('http://www.w3.org/2000/svg','svg');
-    wire.setAttribute('class','saniGarlandWire');
-    wire.setAttribute('viewBox','0 0 1000 40');
-    wire.setAttribute('preserveAspectRatio','none');
-    var path=document.createElementNS('http://www.w3.org/2000/svg','path');
-    path.setAttribute('d','M0 8 Q125 40 250 8 Q375 -24 500 8 Q625 40 750 8 Q875 -24 1000 8');
-    path.setAttribute('fill','none');
-    path.setAttribute('stroke','#263b35');
-    path.setAttribute('stroke-width','3');
-    path.setAttribute('stroke-linecap','round');
-    wire.appendChild(path);
-    garland.appendChild(wire);
-    var colors=[
-      ['#ff3038','rgba(255,35,45,.85)'],
-      ['#35e56a','rgba(30,255,95,.85)'],
-      ['#399bff','rgba(45,140,255,.9)'],
-      ['#ffe34a','rgba(255,220,35,.9)']
-    ];
-    for(var i=0;i<32;i++){
-      var bulb=document.createElement('span');
-      var c=colors[i%4];
-      bulb.className='saniGarlandBulb';
-      bulb.style.setProperty('--bulb-left',(2+i*96/31)+'%');
-      var x=(2+i*96/31)/100*1000;
-      var segment=Math.floor(x/250);
-      var t=(x-segment*250)/250;
-      var controlY=(segment%2===0)?40:-24;
-      var y=8+2*(1-t)*t*(controlY-8);
-      bulb.style.setProperty('--bulb-top',y+'px');
-      bulb.style.setProperty('--bulb-color',c[0]);
-      bulb.style.setProperty('--bulb-glow',c[1]);
-      bulb.style.setProperty('--bulb-tilt',((i%3)-1)*8+'deg');
-      bulb.style.setProperty('--bulb-speed',(0.65+(i%5)*0.22)+'s');
-      bulb.style.animationDelay=(-(i%7)*0.18)+'s';
-      garland.appendChild(bulb);
-    }
-    home.appendChild(garland);
-  }
-  if(document.readyState==='loading'){
-    document.addEventListener('DOMContentLoaded',poserGuirlande,{once:true});
-  }else{poserGuirlande();}
-})();
-</script>
 
-<style id="sanistock-noel-sans-accumulation">
-#saniNoelSnow .saniNoelSnowBank,
-#saniNoelSnow .saniNoelSettled{display:none!important}
-</style>
+
+
+
+
+
+
+
+
+
 
 
 <!-- ===== CALENDRIER DE L'AVENT SANISTOCK ===== -->
