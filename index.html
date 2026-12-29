@@ -21277,7 +21277,11 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
   background-size:23px 23px
 }
 #saniAventHome .saniAventArt{font-size:37px;line-height:1.15;z-index:1;white-space:nowrap}
-#saniAventHome .saniAventCopy{z-index:1;min-width:0;flex:1}
+#saniAventHome .saniAventCopy{z-index:1;min-width:0;flex:1;display:block}
+#saniAventHome .saniAventTitle,#saniAventHome .saniAventSub{display:block}
+#saniAventHome .saniAventTitle{line-height:1.15}
+#saniAventHome .saniAventSub{margin-top:5px}
+#saniAventHome .saniAventCta{margin-top:9px}
 #saniAventHome .saniAventTitle{font-size:clamp(18px,4.4vw,25px);font-weight:950;color:#ffe4a3;text-shadow:0 2px 4px #00152b}
 #saniAventHome .saniAventSub{font-size:12px;line-height:1.35;margin-top:4px;color:#f4f8ff}
 #saniAventHome .saniAventCta{display:inline-block;margin-top:8px;padding:7px 13px;border-radius:20px;background:linear-gradient(#ff6565,#c91527);border:1px solid #ffc5a0;font-size:12px;font-weight:900}
@@ -21507,7 +21511,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
 #saniAventHome { margin-top: 60px !important; }
 </style>
 
-
 <!-- Animation du passage au Nouvel An -->
 <style id="saniNouvelAnStyles">
 #saniNouvelAn{position:fixed;inset:0;z-index:110000;display:none;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse at 18% 24%,#1767c799,transparent 36%),radial-gradient(ellipse at 82% 72%,#d99b2b55,transparent 35%),radial-gradient(ellipse at center,#081f48f2,#020714f7 75%);background-size:140% 140%;overflow:hidden;color:#fff;text-align:center;font-family:inherit}
@@ -21532,17 +21535,22 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
 @keyframes saniNYCardGlow{to{box-shadow:0 20px 70px #0009,0 0 36px #2e8bff88,0 0 60px #ffd45a77}}
 @keyframes saniNYShine{0%,30%{background-position:150% 0}65%,100%{background-position:-80% 0}}
 @keyframes saniNYFall{0%{transform:translate3d(0,-8vh,0) rotate(0deg);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translate3d(var(--drift),115vh,0) rotate(650deg);opacity:0}}
-#saniNYCountdown{position:fixed;z-index:109999;left:12px;right:12px;top:max(16px,env(safe-area-inset-top));bottom:auto;margin:auto;box-sizing:border-box;width:min(560px,calc(100vw - 24px));min-height:94px;padding:13px 16px;display:flex;align-items:center;gap:13px;border:1px solid rgba(255,221,145,.85);border-radius:20px;overflow:hidden;background:radial-gradient(circle at 88% 18%,rgba(255,255,255,.22),transparent 25%),linear-gradient(120deg,#061d3b 0%,#073b70 58%,#09264c 100%);box-shadow:0 9px 22px rgba(0,20,48,.35),inset 0 0 0 1px rgba(255,255,255,.08);color:#fff;text-align:left;font-size:14px;font-weight:800;animation:saniNYPop .5s ease-out both,saniNYBannerGlow 3s ease-in-out .5s infinite alternate}
+#saniNYCountdown{position:fixed;z-index:109999;left:12px;right:12px;top:calc(max(16px,env(safe-area-inset-top)) + 48px);bottom:auto;margin:auto;box-sizing:border-box;width:min(560px,calc(100vw - 24px));min-height:94px;padding:13px 16px;display:flex;align-items:center;gap:13px;border:1px solid rgba(255,221,145,.85);border-radius:20px;overflow:hidden;background:radial-gradient(circle at 88% 18%,rgba(255,255,255,.22),transparent 25%),linear-gradient(120deg,#061d3b 0%,#073b70 58%,#09264c 100%);box-shadow:0 9px 22px rgba(0,20,48,.35),inset 0 0 0 1px rgba(255,255,255,.08);color:#fff;text-align:left;font-size:14px;font-weight:800;animation:saniNYPop .5s ease-out both,saniNYBannerGlow 3s ease-in-out .5s infinite alternate}
 #saniNYCountdown:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.26;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:23px 23px}
 #saniNYCountdown .saniNYArt{position:relative;z-index:1;font-size:36px;white-space:nowrap}
 #saniNYCountdown .saniNYCopy{position:relative;z-index:1;min-width:0;flex:1}
 #saniNYCountdown .saniNYTitle{display:block;color:#ffe4a3;font-size:clamp(17px,4.2vw,22px);font-weight:950;text-shadow:0 2px 4px #00152b}
 #saniNYCountdown .saniNYClock{display:flex;align-items:center;gap:6px;margin-top:6px}
-#saniNYCountdown .saniNYUnit{min-width:42px;padding:4px 7px 3px;border:1px solid #ffe29a99;border-radius:9px;background:linear-gradient(180deg,#0b2a50,#04172e);box-shadow:inset 0 0 10px #2584df33,0 2px 6px #0004;text-align:center}
-#saniNYCountdown .saniNYNumber{display:block;color:#fff4c2;font:900 19px/1.1 ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;text-shadow:0 0 10px #ffd45a88}
-#saniNYCountdown .saniNYUnitLabel{display:block;margin-top:2px;color:#c9dcf5;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+#saniNYCountdown .saniNYUnit{min-width:50px;padding:7px 7px 5px;border:1px solid #ffe29a99;border-radius:9px;background:linear-gradient(180deg,#0b2a50,#04172e);box-shadow:inset 0 0 10px #2584df33,0 2px 6px #0004;text-align:center}
+#saniNYCountdown .saniNYNumber{display:block;color:#fff4c2;font:900 26px/1.1 ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;text-shadow:0 0 10px #ffd45a88}
+#saniNYCountdown .saniNYUnitLabel{display:block;margin-top:3px;color:#c9dcf5;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 #saniNYCountdown .saniNYBadge{position:absolute;right:12px;top:8px;font-size:18px;animation:saniNYTwinkle 1.4s ease-in-out infinite alternate}
+@media(max-width:420px){#saniNYCountdown{gap:8px;padding:11px 10px;min-height:90px}#saniNYCountdown .saniNYArt{font-size:27px}#saniNYCountdown .saniNYClock{gap:4px}#saniNYCountdown .saniNYUnit{min-width:34px;padding:4px 3px}#saniNYCountdown .saniNYNumber{font-size:22px}#saniNYCountdown .saniNYUnitLabel{font-size:8px}#saniNYCountdown .saniNYTitle{font-size:16px}}
 @keyframes saniNYBannerGlow{to{box-shadow:0 10px 32px #1f7de477,0 0 22px #ffd45a55,inset 0 0 0 1px #fff3}}
+body:not(:has(#homePage.active)) #saniNYCountdown{display:none!important}
+body:has(#homePage.active) #saniNYCountdown{display:flex}
+body:has(#employeeLoginOverlay:not(.hidden)) #saniNYCountdown{display:none!important}
+body:has(#employeeLoginOverlay:not(.hidden)) #homePage.active #saniAventHome{display:none!important}
 @keyframes saniNYTwinkle{to{transform:rotate(18deg) scale(1.25);filter:drop-shadow(0 0 7px #ffe49a)}}
 @media(prefers-reduced-motion:reduce){#saniNouvelAn.open,#saniNouvelAn.open:before,#saniNouvelAn .saniNYCard,#saniNouvelAn .saniNYCard:after,#saniNouvelAn .saniNYIcon,#saniNouvelAn .saniNYYear,.saniNYParticle,.saniNYConfetti,#saniNYCountdown,#saniNYCountdown .saniNYBadge{animation:none!important}}
 </style>
@@ -21571,11 +21579,11 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
   }
   function checkDate(){var d=new Date();if(d.getMonth()===0&&d.getDate()===1)showCelebration();}
   function startCountdown(){
-    var now=new Date();if(now.getMonth()!==11||now.getDate()!==31)return;
+    var now=new Date();if(now.getMonth()!==11)return;
     var target=new Date(now.getFullYear()+1,0,1,0,0,0,0);
     var box=document.createElement('div');box.id='saniNYCountdown';box.setAttribute('role','status');box.setAttribute('aria-live','polite');
     box.innerHTML='<span class="saniNYArt" aria-hidden="true">🚑🎆</span><span class="saniNYCopy"><span class="saniNYTitle">Compte à rebours du Nouvel An</span><span class="saniNYClock"><span class="saniNYUnit"><span class="saniNYNumber" data-unit="days">00</span><span class="saniNYUnitLabel">jours</span></span><span class="saniNYUnit"><span class="saniNYNumber" data-unit="hours">00</span><span class="saniNYUnitLabel">heures</span></span><span class="saniNYUnit"><span class="saniNYNumber" data-unit="minutes">00</span><span class="saniNYUnitLabel">min</span></span><span class="saniNYUnit"><span class="saniNYNumber" data-unit="seconds">00</span><span class="saniNYUnitLabel">sec</span></span></span></span><span class="saniNYBadge" aria-hidden="true">✨</span>';document.body.appendChild(box);
-    var adventBanner=document.getElementById('saniAventHome');if(adventBanner)adventBanner.style.top='122px';
+    var adventBanner=document.getElementById('saniAventHome');var loginOverlay=document.getElementById('employeeLoginOverlay');function positionAdventBanner(){if(!adventBanner)return;if(loginOverlay&&!loginOverlay.classList.contains('hidden')){adventBanner.style.removeProperty('top');return;}var rect=box.getBoundingClientRect();if(!rect.height)return;adventBanner.style.top=Math.ceil(rect.bottom+18)+'px';}requestAnimationFrame(positionAdventBanner);window.addEventListener('resize',positionAdventBanner);if(loginOverlay&&window.MutationObserver){new MutationObserver(function(){requestAnimationFrame(positionAdventBanner)}).observe(loginOverlay,{attributes:true,attributeFilter:['class']});}
     var units={days:box.querySelector('[data-unit="days"]'),hours:box.querySelector('[data-unit="hours"]'),minutes:box.querySelector('[data-unit="minutes"]'),seconds:box.querySelector('[data-unit="seconds"]')};
     function tick(){
       var left=Math.max(0,target.getTime()-Date.now());
@@ -21594,3 +21602,4 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
 #homePage.active #saniAventHome{position:fixed!important;left:12px;right:12px;top:max(16px,env(safe-area-inset-top));bottom:auto;width:min(560px,calc(100vw - 24px));margin:0 auto!important;box-sizing:border-box;z-index:109998}
 #homePage:not(.active) #saniAventHome{display:none!important}
 </style>
+
