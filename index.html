@@ -2590,23 +2590,6 @@ button.settingsAction.secondary:hover,
   box-shadow:none !important;
 }
 </style>
-<style id="saniAventAnimationOuverture">
-.saniAventReveal{position:relative;overflow:hidden;min-height:220px;margin:14px 0 8px;padding:24px 16px;border:1px solid #e6c46f;border-radius:18px;background:radial-gradient(circle at 50% 15%,#245b88 0,#0a2b50 52%,#04172e 100%);color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:saniRevealFade .35s ease-out both}
-.saniAventSnow{position:absolute;top:10px;left:0;right:0;color:#e9f6ff;font-size:19px;letter-spacing:3px;animation:saniSnowFloat 1.1s ease-in-out infinite alternate}
-.saniAventGift{position:relative;height:100px;width:120px;display:grid;place-items:center;margin:10px auto 8px}
-.saniAventGift .giftBox{font-size:76px;display:block;filter:drop-shadow(0 8px 8px #0007);animation:saniGiftBounce .65s ease-in-out infinite alternate}
-.saniAventGift .giftLid{position:absolute;z-index:2;top:-2px;font-size:37px;animation:saniGiftLid .8s ease-in-out infinite alternate}
-.saniAventRevealTitle{font-size:21px;font-weight:950;color:#ffe4a3;text-shadow:0 2px 7px #0008;margin-top:3px}
-.saniAventRevealSub{font-size:13px;color:#e4f1ff;margin-top:6px}
-.saniAventRevealSparkles{font-size:22px;margin-top:9px;animation:saniSparkle .7s ease-in-out infinite alternate}
-@keyframes saniRevealFade{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes saniGiftBounce{from{transform:translateY(2px) scale(.96)}to{transform:translateY(-8px) scale(1.05)}}
-@keyframes saniGiftLid{from{transform:translateY(4px) rotate(-8deg)}to{transform:translateY(-12px) rotate(9deg)}}
-@keyframes saniSnowFloat{from{transform:translateY(0);opacity:.65}to{transform:translateY(9px);opacity:1}}
-@keyframes saniSparkle{from{transform:scale(.88);opacity:.65}to{transform:scale(1.12);opacity:1}}
-@media(prefers-reduced-motion:reduce){.saniAventReveal,.saniAventSnow,.saniAventGift .giftBox,.saniAventGift .giftLid,.saniAventRevealSparkles{animation:none!important}}
-</style>
-
 </head>
 <body>
 <div aria-live="polite" id="employeeLoginOverlay">
@@ -21260,252 +21243,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
 
 
 <!-- ===== CALENDRIER DE L'AVENT SANISTOCK ===== -->
-<style id="saniAventStyles">
-#saniAventHome{
-  position:relative;display:flex;align-items:center;gap:14px;
-  margin:42px 12px 16px;padding:15px 16px;min-height:112px;
-  border:1px solid rgba(255,221,145,.75);border-radius:20px;overflow:hidden;
-  color:#fff;background:
-   radial-gradient(circle at 88% 18%,rgba(255,255,255,.22),transparent 25%),
-   linear-gradient(120deg,#061d3b 0%,#073b70 58%,#09264c 100%);
-  box-shadow:0 9px 22px rgba(0,20,48,.25),inset 0 0 0 1px rgba(255,255,255,.08);
-  cursor:pointer;text-align:left;width:calc(100% - 24px);z-index:2
-}
-#saniAventHome:before{
-  content:"";position:absolute;inset:0;pointer-events:none;opacity:.34;
-  background-image:radial-gradient(#fff 1px,transparent 1.5px);
-  background-size:23px 23px
-}
-#saniAventHome .saniAventArt{font-size:37px;line-height:1.15;z-index:1;white-space:nowrap}
-#saniAventHome .saniAventCopy{z-index:1;min-width:0;flex:1}
-#saniAventHome .saniAventTitle{font-size:clamp(18px,4.4vw,25px);font-weight:950;color:#ffe4a3;text-shadow:0 2px 4px #00152b}
-#saniAventHome .saniAventSub{font-size:12px;line-height:1.35;margin-top:4px;color:#f4f8ff}
-#saniAventHome .saniAventCta{display:inline-block;margin-top:8px;padding:7px 13px;border-radius:20px;background:linear-gradient(#ff6565,#c91527);border:1px solid #ffc5a0;font-size:12px;font-weight:900}
-#saniAventHome .saniAventBadge{position:absolute;right:13px;top:10px;font-size:20px}
-.saniAventOverlay{display:none;position:fixed;inset:0;z-index:100500;background:rgba(1,13,31,.82);padding:12px;align-items:center;justify-content:center}
-.saniAventOverlay.open{display:flex}
-.saniAventPanel{position:relative;width:min(760px,100%);max-height:92vh;overflow:auto;border-radius:22px;padding:18px;color:#fff;background:linear-gradient(155deg,#082b52,#03172f 72%);border:1px solid #d6b66e;box-shadow:0 20px 70px #0009}
-.saniAventPanel:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 8%,#fff5 0 1px,transparent 2px),radial-gradient(circle at 84% 20%,#fff6 0 1px,transparent 2px);background-size:45px 48px}
-.saniAventHead{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-.saniAventHead h2{margin:0;color:#ffe4a3;font-size:22px}
-.saniAventClose{border:0;border-radius:50%;width:40px;height:40px;background:#ffffff20;color:#fff;font-size:23px;cursor:pointer}
-.saniAventIntro{text-align:center;padding:8px 6px 14px;position:relative}
-.saniAventIntro .saniAventCharacters{font-size:36px}
-.saniAventIntro p{margin:6px 0;color:#dcecff;font-size:13px}
-.saniAventGrid{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
-.saniAventDoor{min-height:72px;border:1px solid #5b8db9;border-radius:13px;color:#fff;background:linear-gradient(145deg,#14558a,#08284e);font-weight:900;font-size:20px;box-shadow:0 4px 10px #0004;cursor:pointer;position:relative}
-.saniAventDoor small{display:block;font-size:10px;font-weight:700;color:#d7eaff;margin-top:3px}
-.saniAventDoor.today{border:2px solid #ffd36d;box-shadow:0 0 13px #ffc94f88}
-.saniAventDoor.done{background:linear-gradient(145deg,#164c42,#0b302e);border-color:#6ed4a2;cursor:not-allowed}
-.saniAventDoor.locked{opacity:.42;cursor:not-allowed}
-.saniAventDoor .doneMark{position:absolute;right:6px;top:3px;font-size:13px;color:#8cffb6}
-.saniAventContent{position:relative;margin:14px 0 8px;padding:18px;border-radius:17px;background:#f8fbff;color:#09294b;text-align:center}
-.saniAventContent .bigIcon{font-size:48px;display:block;margin-bottom:7px}
-.saniAventContent h3{margin:4px 0 9px;font-size:19px;color:#0a3766}
-.saniAventContent p{margin:7px 0;line-height:1.5}
-.saniAventQuestion{text-align:left;font-weight:850;margin:12px 0}
-.saniAventAnswers{display:grid;gap:8px}
-.saniAventAnswer{border:1px solid #c7d7e7;background:#fff;color:#12375a;padding:11px 12px;border-radius:12px;text-align:left;font-weight:750;cursor:pointer}
-.saniAventAnswer:disabled{opacity:.7;cursor:default}
-.saniAventAnswer.correct{border-color:#1d9a61;background:#e7fff2}
-.saniAventAnswer.wrong{border-color:#d85c5c;background:#fff0f0}
-.saniAventFeedback{margin-top:12px;padding:10px;border-radius:12px;background:#eaf3ff;font-size:13px}
-.saniAventDoneBtn{border:0;border-radius:24px;padding:12px 22px;margin-top:12px;background:linear-gradient(#f25a5a,#c7192b);color:white;font-weight:900;cursor:pointer}
-.saniAventFoot{position:relative;text-align:center;color:#c5d9ef;font-size:11px;margin-top:12px}
-@media(max-width:480px){
- #saniAventHome{gap:8px;padding:12px;min-height:100px}
- #saniAventHome .saniAventArt{font-size:29px}
- .saniAventGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
- .saniAventDoor{min-height:62px;font-size:18px}
- .saniAventPanel{padding:13px}
-}
-@media(prefers-reduced-motion:no-preference){
- #saniAventHome{animation:saniAventGlow 3.8s ease-in-out infinite alternate}
- @keyframes saniAventGlow{to{box-shadow:0 10px 26px #e4ad4b44,inset 0 0 0 1px #fff3}}
-}
-</style>
-<script id="saniAventScript">
-(function(){
- 'use strict';
- const ITEMS = [
-  {type:'quiz',icon:'🚑',title:'Quiz du métier',q:'Avant de prendre le véhicule, quel contrôle simple permet de vérifier que le matériel est prêt ?',a:['Vérifier la présence et l’état du matériel prévu','Changer tous les équipements','Attendre la première intervention'],ok:0,why:'Un contrôle organisé du matériel permet de repérer une absence ou une anomalie avant le départ.'},
-  {type:'message',icon:'❤️',title:'Un petit mot pour vous',body:'En cette période de fêtes, merci pour votre présence, votre patience et votre humanité. Votre métier compte, chaque jour.'},
-  {type:'quiz',icon:'🧼',title:'Quiz hygiène',q:'Quand faut-il réaliser une hygiène des mains dans le cadre des précautions standard ?',a:['Uniquement en début de journée','Aux moments indiqués par les précautions d’hygiène','Seulement si les mains sont visiblement sales'],ok:1,why:'L’hygiène des mains s’effectue aux moments recommandés, même lorsque les mains paraissent propres.'},
-  {type:'message',icon:'🎅',title:'Pensée de Noël',body:'Même quand les journées sont longues, votre sourire, votre écoute et votre attention peuvent illuminer la journée de quelqu’un. Joyeuses fêtes !'},
-  {type:'quiz',icon:'🧤',title:'Quiz équipement',q:'À quoi sert principalement le port des gants à usage unique lorsqu’il est indiqué ?',a:['À remplacer l’hygiène des mains','À protéger des risques de contact selon la situation','À éviter de nettoyer le matériel'],ok:1,why:'Les gants sont utilisés selon le risque d’exposition et ne remplacent jamais l’hygiène des mains.'},
-  {type:'message',icon:'🎄',title:'La magie de Noël',body:'Une pensée chaleureuse pour celles et ceux qui travaillent pendant les fêtes : nous vous souhaitons des moments de douceur, de repos et de joie.'},
-  {type:'quiz',icon:'📋',title:'Quiz préparation',q:'Pourquoi vérifier les dates de péremption des consommables et dispositifs concernés ?',a:['Pour s’assurer qu’ils sont encore utilisables','Pour gagner de la place','Pour éviter de faire l’inventaire'],ok:0,why:'La vérification des dates fait partie du contrôle du matériel et contribue à sa disponibilité dans de bonnes conditions.'},
-  {type:'message',icon:'⭐',title:'Vous êtes essentiels',body:'Derrière chaque transport, il y a une équipe, de l’attention et un engagement précieux. Merci pour tout ce que vous faites.'},
-  {type:'quiz',icon:'🚨',title:'Quiz sécurité',q:'Lorsqu’un véhicule doit circuler en intervention, quelle attitude reste essentielle ?',a:['Adapter la conduite aux conditions et aux règles de sécurité','Se fier uniquement aux avertisseurs lumineux','Ne jamais tenir compte de la circulation'],ok:0,why:'Les avertisseurs ne dispensent jamais d’une conduite prudente, adaptée et respectueuse des règles.'},
-  {type:'message',icon:'☕',title:'Pause douceur',body:'Une petite pensée pour vous : prenez aussi le temps de souffler, de vous réchauffer et de profiter des personnes qui comptent. 🎁'},
-  {type:'quiz',icon:'🧽',title:'Quiz entretien',q:'Après utilisation, que faut-il faire du matériel réutilisable selon les procédures de l’établissement ?',a:['Le ranger immédiatement sans contrôle','Le nettoyer et le désinfecter selon le protocole adapté','Le laisser dans le véhicule'],ok:1,why:'Le traitement du matériel réutilisable suit les protocoles de nettoyage et de désinfection en vigueur.'},
-  {type:'message',icon:'❄️',title:'Un peu de chaleur',body:'Que cette période de Noël vous apporte de beaux instants, de la sérénité et la reconnaissance que vous méritez.'},
-  {type:'quiz',icon:'📞',title:'Quiz communication',q:'Lors d’une transmission, quelle qualité est la plus importante ?',a:['Être clair, précis et transmettre les informations utiles','Utiliser le plus de mots possible','Omettre les informations incertaines sans le signaler'],ok:0,why:'Une transmission claire, structurée et pertinente facilite la continuité de la prise en charge.'},
-  {type:'message',icon:'🎁',title:'Un cadeau pour l’équipe',body:'Le plus beau cadeau, c’est parfois une équipe qui se soutient, un merci sincère et un peu de bienveillance. Merci à vous !'},
-  {type:'quiz',icon:'🚑',title:'Quiz véhicule',q:'Pourquoi effectuer les vérifications prévues du véhicule avant son utilisation ?',a:['Pour repérer une anomalie et signaler tout problème','Pour éviter de noter les défauts','Uniquement pour faire plaisir au responsable'],ok:0,why:'Les contrôles prévus contribuent à la sécurité et permettent de signaler rapidement les anomalies.'},
-  {type:'message',icon:'🧑‍🎄',title:'Merci pour votre engagement',body:'À toutes les équipes qui assurent les transports et accompagnent les personnes : votre professionnalisme et votre écoute font la différence.'},
-  {type:'quiz',icon:'🧴',title:'Quiz précautions',q:'Les précautions standard s’appliquent-elles uniquement aux patients dont le risque infectieux est connu ?',a:['Oui, uniquement dans ce cas','Non, elles s’appliquent à tout patient','Seulement en période hivernale'],ok:1,why:'Les précautions standard s’appliquent à tout patient, quel que soit son statut infectieux connu ou supposé.'},
-  {type:'message',icon:'🌟',title:'Une pensée positive',body:'Vous ne voyez pas toujours le résultat de votre engagement, mais votre présence peut rassurer et changer beaucoup de choses. Bravo et merci.'},
-  {type:'quiz',icon:'🗂️',title:'Quiz traçabilité',q:'Pourquoi signaler et tracer une anomalie constatée sur le matériel ou le véhicule ?',a:['Pour assurer le suivi et permettre une action adaptée','Pour éviter d’en parler','Uniquement si une panne survient'],ok:0,why:'Le signalement et la traçabilité permettent le suivi de l’anomalie et sa prise en compte.'},
-  {type:'message',icon:'🎄',title:'Joyeuses fêtes',body:'Que votre Noël soit rempli de sourires, de douceur et de petits bonheurs, au travail comme à la maison.'},
-  {type:'quiz',icon:'🧑‍⚕️',title:'Quiz posture professionnelle',q:'Face à une information personnelle concernant une personne transportée, quelle attitude adopter ?',a:['La partager librement avec ses proches','Respecter la confidentialité et les règles professionnelles','La publier sans nom sur les réseaux sociaux'],ok:1,why:'Les informations personnelles et de santé sont confidentielles et doivent être protégées.'},
-  {type:'message',icon:'🕯️',title:'Une pensée pour ceux de garde',body:'À celles et ceux qui seront en service pendant les fêtes : nous vous envoyons une pensée toute particulière et vous souhaitons une garde aussi douce que possible.'},
-  {type:'message',icon:'❤️',title:'Le mot de SaniStock',body:'Merci de faire vivre chaque jour les valeurs d’entraide, de respect et d’humanité. Toute l’équipe SaniStock vous souhaite un merveilleux Noël.'}
- ];
- const NATHALIE_ITEMS = [
-  {type:'message',icon:'☕',title:'Une pause bien méritée',body:'Nathalie, même dans le rythme du bureau, pense à t’accorder une petite pause. Ton travail compte et mérite aussi des moments pour souffler. 💛'},
-  {type:'quiz',icon:'🗂️',title:'Quiz organisation',q:'Quand plusieurs dossiers sont à traiter, quelle méthode aide le mieux à s’organiser ?',a:['Les traiter au hasard','Les classer selon les priorités et les échéances','Attendre qu’on les réclame'],ok:1,why:'Une organisation claire des priorités aide à suivre les dossiers et à respecter les échéances.'},
-  {type:'message',icon:'❤️',title:'Le travail de l’ombre',body:'Le travail administratif est parfois discret, mais il est indispensable au bon fonctionnement de l’entreprise. Merci Nathalie pour tout ce que tu apportes au quotidien.'},
-  {type:'quiz',icon:'📞',title:'Quiz communication',q:'Lorsqu’une information manque dans un dossier, quel est le bon réflexe ?',a:['Faire comme si elle était présente','Demander ou vérifier l’information auprès de la bonne personne','Laisser le dossier de côté sans prévenir'],ok:1,why:'Vérifier une information manquante permet d’éviter les erreurs et de faire avancer le dossier correctement.'},
-  {type:'message',icon:'🎄',title:'Une pensée pour le bureau',body:'Pendant que les équipes sont sur la route, le bureau fait lui aussi avancer chaque journée. Merci pour cette présence essentielle, Nathalie !'},
-  {type:'quiz',icon:'🧾',title:'Quiz facturation',q:'Avant de finaliser un élément de facturation, quelle attitude est la plus importante ?',a:['Vérifier la cohérence des informations disponibles','Se dépêcher sans relire','Deviner les informations manquantes'],ok:0,why:'Une vérification attentive contribue à limiter les erreurs et à assurer un suivi fiable.'},
-  {type:'message',icon:'🌟',title:'Ton sérieux fait la différence',body:'La rigueur, la patience et le suivi des dossiers sont précieux. Merci Nathalie pour ton sérieux et ton implication.'},
-  {type:'quiz',icon:'🔐',title:'Quiz confidentialité',q:'Comment traiter les informations personnelles contenues dans les dossiers ?',a:['Les partager uniquement avec les personnes autorisées, selon les règles applicables','Les laisser visibles à tous','Les envoyer sur une messagerie personnelle'],ok:0,why:'Les informations personnelles doivent rester confidentielles et être accessibles uniquement aux personnes autorisées.'},
-  {type:'message',icon:'🎁',title:'Un petit merci',body:'Un dossier bien suivi, une réponse apportée, une journée organisée : toutes ces petites actions facilitent le travail de chacun. Merci Nathalie !'},
-  {type:'quiz',icon:'📋',title:'Quiz suivi des dossiers',q:'Pourquoi est-il utile de garder une trace des démarches réalisées ?',a:['Pour retrouver facilement les informations et assurer le suivi','Pour multiplier les papiers','Cela ne sert jamais'],ok:0,why:'Une trace claire facilite la continuité du suivi et permet de retrouver les informations utiles.'},
-  {type:'message',icon:'❄️',title:'Un peu de douceur',body:'Que cette période de fêtes t’apporte de la sérénité, de beaux sourires et quelques journées plus légères. Tu le mérites !'},
-  {type:'quiz',icon:'✉️',title:'Quiz transmission',q:'Pour transmettre une demande à un collègue, quel message est le plus utile ?',a:['Un message précis avec le contexte et l’action attendue','Un simple « urgent » sans explication','Une information incomplète'],ok:0,why:'Un message clair et contextualisé aide le collègue à comprendre rapidement ce qui est attendu.'},
-  {type:'message',icon:'🤝',title:'Le lien entre le terrain et le bureau',body:'Le terrain et le bureau avancent ensemble. Ton travail permet de garder le lien, de suivre les informations et de soutenir toute l’équipe. Merci Nathalie !'},
-  {type:'quiz',icon:'🖥️',title:'Quiz outils numériques',q:'Face à un problème sur un outil informatique, quel réflexe est le plus utile ?',a:['Noter le problème et transmettre les éléments utiles','Cliquer partout au hasard','Ignorer le problème'],ok:0,why:'Décrire précisément le problème facilite sa compréhension et sa résolution.'},
-  {type:'message',icon:'💐',title:'Ta contribution est précieuse',body:'Chaque rôle a son importance. Ton investissement au bureau contribue directement à la bonne organisation de l’entreprise. Un grand merci à toi !'},
-  {type:'quiz',icon:'⏰',title:'Quiz priorités',q:'Deux demandes arrivent en même temps. Que faut-il faire ?',a:['Évaluer leur urgence et leur importance avant de les traiter','Choisir systématiquement la plus récente','Ne répondre à aucune'],ok:0,why:'Évaluer les priorités permet de traiter les demandes dans un ordre adapté.'},
-  {type:'message',icon:'✨',title:'Une équipe, plusieurs métiers',body:'Chacun apporte sa pierre à l’édifice : les équipes sur la route comme les personnes au bureau. Merci de faire partie de cette équipe, Nathalie !'},
-  {type:'quiz',icon:'📝',title:'Quiz précision',q:'Avant d’envoyer un document, quelle vérification est utile ?',a:['Vérifier le destinataire et les informations essentielles','Envoyer sans regarder','Supprimer les pièces jointes nécessaires'],ok:0,why:'Une dernière vérification évite les erreurs de destinataire et les oublis importants.'},
-  {type:'message',icon:'🕯️',title:'Merci pour ta patience',body:'Le suivi administratif demande de la méthode et de la patience. Merci Nathalie pour ton aide, ta disponibilité et tout le travail accompli.'},
-  {type:'quiz',icon:'📁',title:'Quiz classement',q:'Pourquoi classer les documents de manière régulière et cohérente ?',a:['Pour les retrouver plus facilement et sécuriser le suivi','Pour compliquer les recherches','Pour éviter de les consulter'],ok:0,why:'Un classement cohérent fait gagner du temps et facilite le suivi des dossiers.'},
-  {type:'message',icon:'🎅',title:'La magie des fêtes',body:'Nous te souhaitons une belle période de fêtes, avec de la joie, du repos et de bons moments loin des dossiers et des factures. ❤️'}
- ];
- const FINAL_MESSAGES={
-  'guy bourdier':'Guy, merci pour ton sérieux, ta disponibilité et ton engagement au quotidien. Chaque transport compte et ta présence contribue à accompagner les personnes avec attention. Nous te souhaitons un très beau Noël, rempli de joie et de bons moments avec tes proches. 🎄❤️',
-  'aline marche':'Aline, merci pour ton énergie, ton écoute et toute l’attention que tu apportes aux personnes transportées. Ton travail participe chaque jour à la qualité de notre équipe. Passe un merveilleux Noël et profite pleinement de tes proches. 🎁❤️',
-  'anne sophie trupin':'Anne-Sophie, merci pour ton professionnalisme, ta bienveillance et ton implication. Chaque journée apporte son lot de défis, et ton engagement fait la différence. Nous te souhaitons un Noël doux, joyeux et reposant. ✨🎄',
-  'lewis hognon':'Lewis, merci pour ton investissement et l’énergie que tu consacres chaque jour à faire avancer l’équipe. Que cette période de fêtes t’apporte de beaux moments, du repos et beaucoup de bonheur. Joyeux Noël ! 🎅❤️',
-  'nolwenn le mouel':'Nolwenn, merci pour ton sérieux, ta gentillesse et l’attention que tu portes aux personnes que tu accompagnes. Nous te souhaitons un très beau Noël, plein de sourires et de moments précieux. 🎄💛',
-  'emma campous':'Emma, merci pour ton implication, ton écoute et ta bonne humeur au quotidien. Ton travail compte et contribue à l’esprit d’équipe. Passe un merveilleux Noël entourée des personnes qui te sont chères. 🎁✨',
-  'jean-luc fabri':'Jean-Luc, merci pour ton expérience, ton engagement et ton professionnalisme. Chaque trajet est important et ton implication contribue au bon fonctionnement de l’équipe. Très beau Noël à toi et à tes proches ! 🚑🎄',
-  'laurence mercier':'Laurence, merci pour ta disponibilité, ton attention et ton engagement auprès des personnes transportées. Nous te souhaitons une belle fête de Noël, avec de la joie, de la douceur et un repos bien mérité. ❤️❄️',
-  'geoffroy libereau':'Geoffroy, merci pour ton investissement et ton sérieux au quotidien. Ta contribution compte dans le travail de toute l’équipe. Nous te souhaitons un Noël chaleureux, rempli de bons moments et de sourires. 🎄⭐',
-  'emilie roy':'Emilie, merci pour ton énergie, ton professionnalisme et ta présence au sein de l’équipe. Que Noël t’apporte de la joie, de la sérénité et de beaux instants avec ceux que tu aimes. Joyeuses fêtes ! ❤️🎅',
-  'sophie nion':'Sophie, merci pour ton écoute, ta bienveillance et ton engagement chaque jour. Les petites attentions font souvent une grande différence. Nous te souhaitons un merveilleux Noël, tout en douceur. 🎁💖',
-  'thierry beaudouin':'Thierry, merci pour ton sérieux et ton engagement dans les missions du quotidien. Ton travail participe à la confiance et à la qualité de notre service. Très joyeux Noël à toi et à tes proches ! 🚑🎄',
-  'antoine cugnet':'Antoine, merci pour ton implication, ton professionnalisme et ton esprit d’équipe. Nous te souhaitons de belles fêtes, avec du repos, des rires et de précieux moments avec tes proches. ✨❤️',
-  'el hadji gbane':'El Hadji, merci pour ton engagement, ton attention et le travail accompli tout au long de l’année. Nous te souhaitons un Noël rempli de paix, de joie et de beaux moments en famille. 🎄💛',
-  'emilie reymann':'Emilie, merci pour ton sérieux, ta gentillesse et ton investissement au quotidien. Ta présence compte dans notre équipe. Passe un très beau Noël et profite de chaque instant avec tes proches. 🎅✨',
-  'mike boucher':'Mike, merci pour ton engagement, ton énergie et ton aide au quotidien. C’est grâce à l’implication de chacun que l’équipe avance. Nous te souhaitons un excellent Noël, plein de bonheur et de bons moments. 🚑❤️',
-  'alix cherriau':'Alix, merci pour ton attention, ton professionnalisme et ta contribution à l’équipe. Nous te souhaitons de très belles fêtes, pleines de douceur, de sourires et de moments qui font du bien. 🎄🌟',
-  'christelle guitton':'Christelle, merci pour ton implication, ton écoute et ta bienveillance auprès des personnes accompagnées. Nous te souhaitons un Noël lumineux, chaleureux et rempli de bonheur. ❤️🎁',
-  'laurent guette':'Monsieur Guette, en cette fin d’année, toute l’équipe tient à vous remercier pour votre engagement et pour le travail accompli à la tête de l’entreprise. Nous vous souhaitons un très joyeux Noël, de beaux moments auprès de vos proches et une nouvelle année pleine de réussite. 🎄🥂',
-  'nathalie froger':'Nathalie, merci pour tout le travail réalisé au bureau, pour le suivi des dossiers et la facturation, ainsi que pour votre rôle essentiel dans l’organisation de l’entreprise. Votre travail de l’ombre compte énormément. Nous vous souhaitons un merveilleux Noël, rempli de douceur et de beaux moments avec vos proches. ❤️🎄'
- };
- function employeeDisplayName(){try{return String(localStorage.getItem('sanistock_employee_name')||'').trim()}catch(e){return ''}}
- function normalizeEmployeeName(s){return String(s||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ')}
- function finalForEmployee(){const name=employeeDisplayName(),key=normalizeEmployeeName(name);const body=FINAL_MESSAGES[key]||('Merci pour votre engagement et votre contribution tout au long de l’année. Toute l’équipe vous souhaite un merveilleux Noël, rempli de joie, de douceur et de beaux moments avec vos proches. ❤️🎄');return {type:'final',icon:'🎄',title:'24 décembre – Un message rien que pour vous',body:(name?name+', ':'')+body}}
- const KEY='sanistock_avent_2026_v1';
- let state=null, activeDay=null, quizAnswered=false;
- function userKey(){
-  let name='',code='';
-  try{name=String(localStorage.getItem('sanistock_employee_name')||'').trim();code=String(localStorage.getItem('sanistock_employee_code')||'').trim()}catch(e){}
-  return (code||name).toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,80);
- }
- function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
- function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
- function loadState(){
-  const who=userKey();if(!who)return null;
-  let all={};try{all=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
-  if(!all[who]){
-   const r=rng(hash(who+'|SaniStock|Noel2026')),order=ITEMS.map((_,i)=>i);
-   for(let i=order.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
-   all[who]={order:order,opened:{},created:new Date().toISOString()};
-   try{localStorage.setItem(KEY,JSON.stringify(all))}catch(e){}
-  }
-  state=all[who];return state;
- }
- function saveState(){
-  const who=userKey();if(!who||!state)return;
-  let all={};try{all=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
-  all[who]=state;try{localStorage.setItem(KEY,JSON.stringify(all))}catch(e){}
- }
- function today(){const d=new Date();return {month:d.getMonth(),day:d.getDate()}}
- function itemFor(day){if(day===24)return finalForEmployee();const name=normalizeEmployeeName(employeeDisplayName());const source=name==='nathalie froger'?NATHALIE_ITEMS:ITEMS;return source[state.order[day-4]]}
- function createUI(){
-  if(document.getElementById('saniAventHome'))return;
-  const home=document.getElementById('homePage');if(!home)return;
-  const banner=document.createElement('button');banner.type='button';banner.id='saniAventHome';
-  banner.innerHTML='<span class="saniAventArt" aria-hidden="true">🚑🎅</span><span class="saniAventCopy"><span class="saniAventTitle">Calendrier de l’Avent SaniStock</span><span class="saniAventSub">Quiz du métier • Messages de Noël • Petites illustrations</span><span class="saniAventCta">🎁 Ouvrir le calendrier</span></span><span class="saniAventBadge" aria-hidden="true">❄️</span>';
-  banner.addEventListener('click',openCalendar);
-  const image=home.querySelector('img[alt="Accueil SaniStock"]');
-  if(image&&image.parentNode)image.insertAdjacentElement('afterend',banner);
-  else home.insertBefore(banner,home.firstChild);
-  const overlay=document.createElement('div');overlay.className='saniAventOverlay';overlay.id='saniAventOverlay';
-  const isNathalie=normalizeEmployeeName(employeeDisplayName())==='nathalie froger';
-  overlay.innerHTML='<div class="saniAventPanel" role="dialog" aria-modal="true" aria-label="Calendrier de l’Avent"><div class="saniAventHead"><h2>🎄 Calendrier de l’Avent</h2><button class="saniAventClose" type="button" aria-label="Fermer">×</button></div><div class="saniAventIntro"><div class="saniAventCharacters">'+(isNathalie?'🎄☕🎁':'🚑🎅🏻 ❄️ 🚑🎅🏻')+'</div><p>'+(isNathalie?'Du 4 au 23 décembre : surprises, quiz et petits mots autour du bureau, de l’organisation et de la facturation. Le 24 : ton message de Noël personnalisé.':'Du 4 au 23 décembre : quiz et messages chaleureux. Le 24 : un mot personnalisé pour chacun.')+'</p></div><div class="saniAventGrid" id="saniAventGrid"></div><div id="saniAventContent"></div><div class="saniAventFoot">Les trois premières cases sont déjà ouvertes • Une surprise par jour • Joyeux Noël ❤️</div></div>';
-  overlay.addEventListener('click',e=>{if(e.target===overlay)closeCalendar()});
-  overlay.querySelector('.saniAventClose').addEventListener('click',closeCalendar);
-  document.body.appendChild(overlay);
- }
- function openCalendar(){
-  if(!loadState()){alert('Connectez-vous à SaniStock pour ouvrir votre calendrier personnel.');return}
-  createUI();const t=today();
-  document.getElementById('saniAventOverlay').classList.add('open');
-  renderGrid();
-  if(t.month!==11){document.getElementById('saniAventContent').innerHTML='<div class="saniAventContent"><span class="bigIcon">🎄</span><h3>Rendez-vous en décembre !</h3><p>Le calendrier de l’Avent sera disponible du 1er au 24 décembre.</p></div>'}
- }
- function closeCalendar(){const el=document.getElementById('saniAventOverlay');if(el)el.classList.remove('open');activeDay=null}
- function renderGrid(){
-  const t=today(),grid=document.getElementById('saniAventGrid');if(!grid)return;grid.innerHTML='';
-  for(let day=1;day<=24;day++){
-   const opened=day<=3||!!state.opened[day],locked=day<=3||t.month!==11||day>t.day;
-   const b=document.createElement('button');b.type='button';b.className='saniAventDoor'+(opened?' done':'')+(locked?' locked':'')+(!opened&&!locked&&day===t.day?' today':'');
-   b.innerHTML=(opened?'<span class="doneMark">✓</span>':'')+day+'<small>'+(day<=3?'Déjà ouverte':opened?'Découverte':locked?'À venir':'Ouvrir')+'</small>';
-   b.disabled=opened||locked;b.addEventListener('click',()=>openDoor(day));grid.appendChild(b);
-  }
- }
- function openDoor(day){
-  if(!state||day<=3||state.opened[day])return;
-  const t=today();if(t.month!==11||day>t.day)return;
-  const item=itemFor(day);activeDay=day;quizAnswered=false;
-  state.opened[day]={at:new Date().toISOString(),type:item.type};saveState();
-  renderGrid();renderReveal(item,day);
- }
- function renderReveal(item,day){
-  const box=document.getElementById('saniAventContent');if(!box)return;
-  box.innerHTML='<div class="saniAventReveal" role="status" aria-live="polite"><div class="saniAventSnow">❄️　 ✦　❄️　 ✧　❄️</div><div class="saniAventGift" aria-hidden="true"><span class="giftLid">🎀</span><span class="giftBox">🎁</span></div><div class="saniAventRevealTitle">La magie de Noël…</div><div class="saniAventRevealSub">Ouverture de la surprise du '+day+' décembre</div><div class="saniAventRevealSparkles">✨ ⭐ ✨</div></div>';
-  window.setTimeout(function(){if(activeDay===day)renderItem(item,day)},1050);
- }
- function renderItem(item,day){
-  const box=document.getElementById('saniAventContent');if(!box)return;
-  const image=(item.type==='quiz'?'🚑🎅🏻':item.type==='final'?'🎅🏻🚑🎄':'🎄❤️🚑');
-  let inner='<div class="saniAventContent"><span class="bigIcon">'+item.icon+' '+image+'</span><h3>'+item.title+'</h3>';
-  if(item.type==='quiz'){
-   inner+='<div class="saniAventQuestion">'+item.q+'</div><div class="saniAventAnswers">';
-   item.a.forEach((a,i)=>inner+='<button type="button" class="saniAventAnswer" data-answer="'+i+'">'+String.fromCharCode(65+i)+'. '+a+'</button>');
-   inner+='</div><div class="saniAventFeedback" id="saniAventFeedback" hidden></div><button type="button" class="saniAventDoneBtn" id="saniAventDone" hidden>Fermer ma case</button>';
-  }else{
-   inner+='<p>'+item.body+'</p><p style="font-size:24px">🎁 ✨ ❄️</p><button type="button" class="saniAventDoneBtn" id="saniAventDone">J’ai découvert ma surprise ❤️</button>';
-  }
-  inner+='</div>';box.innerHTML=inner;
-  if(item.type==='quiz'){
-   box.querySelectorAll('[data-answer]').forEach(btn=>btn.addEventListener('click',()=>{
-    if(quizAnswered)return;quizAnswered=true;const chosen=Number(btn.dataset.answer),ok=chosen===item.ok;
-    box.querySelectorAll('[data-answer]').forEach((b,i)=>{b.disabled=true;if(i===item.ok)b.classList.add('correct');else if(i===chosen)b.classList.add('wrong')});
-    const fb=document.getElementById('saniAventFeedback');fb.hidden=false;fb.innerHTML=(ok?'✅ Bonne réponse ! ':'💛 Merci d’avoir participé. ')+item.why;
-    document.getElementById('saniAventDone').hidden=false;
-   }));
-  }
-  document.getElementById('saniAventDone').addEventListener('click',()=>{box.innerHTML='<div class="saniAventContent"><span class="bigIcon">🔒</span><h3>Case découverte !</h3><p>Cette surprise est maintenant terminée et ne pourra plus être ouverte.</p><button type="button" class="saniAventDoneBtn" id="saniAventBack">Retour au calendrier</button></div>';document.getElementById('saniAventBack').addEventListener('click',()=>{box.innerHTML='';renderGrid();activeDay=null})});
- }
- document.addEventListener('DOMContentLoaded',createUI);
- if(document.readyState!=='loading')createUI();
- window.addEventListener('storage',e=>{if(e.key===KEY){loadState();renderGrid()}});
-})();
-</script>
-<!-- ===== FIN CALENDRIER DE L'AVENT SANISTOCK ===== -->
 
-
-<style id="saniAventPositionFinal">
-/* Position de l’encart : 30 px supplémentaires (60 px au total depuis sa position initiale). */
-#saniAventHome { margin-top: 60px !important; }
-</style>
 
 
 <!-- Passage en 2027, fixé sur l’accueil -->
@@ -21520,16 +21258,9 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')fermerFenetr
 #saniNYCountdown .saniNYNumber{display:block;color:#fff4c2;font:900 34px/1.1 ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;text-shadow:0 0 10px #ffd45a88}
 #saniNYCountdown .saniNYUnitLabel{display:block;margin-top:3px;color:#c9dcf5;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 #saniNYCountdown .saniNYBadge{position:absolute;right:12px;top:8px;font-size:18px;animation:none!important}
-#homePage.active #saniAventHome{position:fixed!important;left:12px;right:12px;top:max(16px,env(safe-area-inset-top));bottom:auto;width:min(560px,calc(100vw - 24px));margin:0 auto!important;box-sizing:border-box;z-index:109998}
-#homePage.active #saniAventHome .saniAventCopy{display:block}
-#homePage.active #saniAventHome .saniAventTitle,#homePage.active #saniAventHome .saniAventSub{display:block}
-#homePage.active #saniAventHome .saniAventTitle{line-height:1.15}
-#homePage.active #saniAventHome .saniAventSub{margin-top:5px}
-#homePage.active #saniAventHome .saniAventCta{margin-top:9px}
-#homePage:not(.active) #saniAventHome{display:none!important}
 body:not(:has(#homePage.active)) #saniNYCountdown{display:none!important}
 body:has(#homePage.active) #saniNYCountdown{display:flex}
-body:has(#employeeLoginOverlay:not(.hidden)) #saniNYCountdown,body:has(#employeeLoginOverlay:not(.hidden)) #homePage.active #saniAventHome{display:none!important}
+body:has(#employeeLoginOverlay:not(.hidden)) #saniNYCountdown
 @media(max-width:420px){#saniNYCountdown{gap:8px;padding:11px 10px;min-height:90px}#saniNYCountdown .saniNYArt{font-size:27px}#saniNYCountdown .saniNYClock{gap:4px}#saniNYCountdown .saniNYUnit{min-width:34px;padding:4px 3px}#saniNYCountdown .saniNYUnit{min-width:38px;padding:4px 3px}#saniNYCountdown .saniNYNumber{font-size:26px}#saniNYCountdown .saniNYUnitLabel{font-size:8px}#saniNYCountdown .saniNYTitle{font-size:16px}}
 #saniNouvelAn{position:fixed;inset:0;z-index:110000;display:none;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse at 18% 24%,#1767c799,transparent 36%),radial-gradient(ellipse at 82% 72%,#d99b2b55,transparent 35%),radial-gradient(ellipse at center,#081f48f2,#020714f7 75%);overflow:hidden;color:#fff;text-align:center;font-family:inherit}
 #saniNouvelAn.open{display:flex;animation:saniNYFade .5s ease-out both,saniNYAurora 8s ease-in-out infinite alternate}
@@ -21577,10 +21308,6 @@ body:has(#employeeLoginOverlay:not(.hidden)) #saniNYCountdown,body:has(#employee
     box.id='saniNYCountdown';box.setAttribute('role','status');box.setAttribute('aria-live','polite');
     box.innerHTML='<span class="saniNYCopy"><span class="saniNYTitle">Passage en 2027</span><span class="saniNYClock"><span class="saniNYUnit"><span class="saniNYNumber" data-unit="days">00</span><span class="saniNYUnitLabel">jours</span></span><span class="saniNYUnit"><span class="saniNYNumber" data-unit="hours">00</span><span class="saniNYUnitLabel">heures</span></span><span class="saniNYUnit"><span class="saniNYNumber" data-unit="minutes">00</span><span class="saniNYUnitLabel">min</span></span><span class="saniNYUnit"><span class="saniNYNumber" data-unit="seconds">00</span><span class="saniNYUnitLabel">sec</span></span></span></span><span class="saniNYBadge" aria-hidden="true">✨</span>';
     document.body.appendChild(box);
-    var adventBanner=document.getElementById('saniAventHome'),loginOverlay=document.getElementById('employeeLoginOverlay');
-    function positionAdventBanner(){if(!adventBanner)return;if(loginOverlay&&!loginOverlay.classList.contains('hidden'))return;var rect=box.getBoundingClientRect();if(!rect.height)return;adventBanner.style.top=Math.ceil(rect.bottom+18)+'px';}
-    requestAnimationFrame(positionAdventBanner);window.addEventListener('resize',positionAdventBanner);
-    if(loginOverlay&&window.MutationObserver)new MutationObserver(function(){requestAnimationFrame(positionAdventBanner)}).observe(loginOverlay,{attributes:true,attributeFilter:['class']});
     var units={days:box.querySelector('[data-unit="days"]'),hours:box.querySelector('[data-unit="hours"]'),minutes:box.querySelector('[data-unit="minutes"]'),seconds:box.querySelector('[data-unit="seconds"]')};
     function tick(){var left=Math.max(0,target.getTime()-Date.now()),total=Math.floor(left/1000),days=Math.floor(total/86400),hours=Math.floor((total%86400)/3600),minutes=Math.floor((total%3600)/60),seconds=total%60;units.days.textContent=String(days).padStart(2,'0');units.hours.textContent=String(hours).padStart(2,'0');units.minutes.textContent=String(minutes).padStart(2,'0');units.seconds.textContent=String(seconds).padStart(2,'0');if(left<=0){window.clearInterval(timer);box.remove();showCelebration();}}
     tick();var timer=window.setInterval(tick,1000);
